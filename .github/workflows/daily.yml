@@ -1,7 +1,7 @@
-name: daily-collect
+name: hourly-collect
 on:
   schedule:
-    - cron: "0 22 * * *"   # 매일 07:00 KST
+    - cron: "17 * * * *"   # 매시간 17분 (정각은 GitHub가 붐벼서 지연이 잦음)
   workflow_dispatch: {}     # Actions 탭에서 수동 실행 버튼
 permissions:
   contents: write
@@ -18,13 +18,14 @@ jobs:
         with: { python-version: "3.12" }
       - name: 수집
         run: python collect.py
-      - name: 데이터 커밋 (키워드 추이 기록용)
+      - name: 키워드 추이 기록 커밋 (작은 history 파일만, 본문 데이터는 커밋 안 함)
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add data
-          git commit -m "data: $(date -u +%F)" || echo "변경 없음"
-          git push
+          git add data/history
+          git commit -m "history: $(date -u +%F)" || echo "변경 없음"
+          git pull --rebase -X theirs || true
+          git push || echo "push 실패(다음 실행 때 다시 시도)"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
