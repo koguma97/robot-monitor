@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot Radar</title>
+<meta name="theme-color" content="#f7f3ec">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --card:#fffdf9; --ink:#1f1c18; --sub:#6f675d; --line:#e7dfd3; --soft:#f0e9de;
+  --acc:#e8590c; --acc-soft:#fde8da;
+  --robot:#e8590c; --vision:#2b7a78; --rfm:#7048e8; --physical:#c2255c; --llm:#1971c2;
+  --good:#2f9e44; --mid:#e0a100; --bad:#e03131; --none:#adb5bd;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171513;--card:#211e1b;--ink:#f1ebe3;--sub:#a59c90;--line:#35302a;--soft:#2a2622;--acc-soft:#3a2417}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.brand h1{font-size:22px;margin:0;font-weight:900;letter-spacing:-.02em}
+.brand p{margin:0;color:var(--sub);font-size:13px}
+.upd{margin-left:auto;font:500 12px "Roboto Mono",monospace;color:var(--sub)}
+.search{margin-top:14px;display:flex;gap:8px}
+.search input{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;outline:none}
+.search input:focus{border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:0;background:none;color:var(--sub);font:500 14px "Noto Sans KR";padding:8px 13px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 12.5px "Noto Sans KR";padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+main{padding:14px 0 60px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{font-size:15px;margin:0 0 4px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card .desc{color:var(--sub);font-size:12.5px;margin:0 0 12px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:26px 1fr auto 64px;gap:8px;align-items:center;padding:8px 6px;border-radius:10px;cursor:pointer}
+.rank li:hover{background:var(--soft)}
+.rank li.on{background:var(--acc-soft)}
+.rk{font:700 15px "Roboto Mono",monospace;color:var(--sub);text-align:center}
+.rank li:nth-child(-n+3) .rk{color:var(--acc)}
+.kwname{font-weight:500;font-size:14.5px;display:flex;align-items:center;gap:7px;min-width:0}
+.kwname span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.delta{font:500 11.5px "Roboto Mono",monospace;text-align:right;min-width:34px}
+.up{color:var(--bad)}.down{color:var(--llm)}.new{color:var(--acc)}.same{color:var(--sub)}
+svg.spark{width:64px;height:22px}
+.more{width:100%;margin-top:8px;border:1px dashed var(--line);background:none;color:var(--sub);border-radius:10px;padding:8px;font:inherit;font-size:13px;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:2px}
+.it{display:block;padding:12px 6px;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it .tt{font-size:15px;font-weight:500;line-height:1.45}
+.it:hover .tt{color:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:5px;color:var(--sub);font-size:12px}
+.badge{font:500 11px "Roboto Mono",monospace;background:var(--soft);padding:2px 7px;border-radius:6px;color:var(--ink)}
+.badge.hot{background:var(--acc-soft);color:var(--acc)}
+.kind{font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.sum{color:var(--sub);font-size:13px;line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kwtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.kwt{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 6px;cursor:pointer;background:none}
+.kwt:hover{border-color:var(--acc);color:var(--acc)}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font:500 13px "Noto Sans KR";color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lab h3{margin:0;font-size:16px}
+.lab .who{color:var(--sub);font-size:12.5px;margin:3px 0 8px}
+.lab .focus{font-size:13px;background:var(--soft);border-radius:8px;padding:6px 9px;margin-bottom:8px}
+.lab ul{margin:0;padding:0;list-style:none}
+.lab li{font-size:13px;line-height:1.45;padding:6px 0;border-top:1px dashed var(--line)}
+.lab li a:hover{color:var(--acc)}
+.lab .d{font:500 11px "Roboto Mono",monospace;color:var(--sub);margin-right:6px}
+.flag{font:700 11px "Roboto Mono",monospace;padding:2px 6px;border-radius:5px;background:var(--ink);color:var(--bg);margin-right:6px}
+.act{margin-left:auto;font:500 11px "Roboto Mono",monospace;padding:3px 8px;border-radius:999px}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12.5px;position:relative}
+.flow b{display:block;font-size:15px;margin-bottom:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-8px;top:50%;transform:translate(50%,-50%);color:var(--sub);font-size:13px}
+.eco{display:grid;grid-template-columns:150px 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.eco>div{padding:12px;border-bottom:1px solid var(--line)}
+.eco .h{background:var(--soft);font-weight:700;font-size:13px}
+.eco .ly b{font-size:15px;display:block}.eco .ly span{font-size:12px;color:var(--sub)}
+.co{display:inline-flex;flex-direction:column;border:1px solid var(--line);border-left:4px solid var(--none);border-radius:8px;padding:5px 9px;margin:3px;font-size:13px;font-weight:500;background:var(--card)}
+.co small{font-weight:400;font-size:11px;color:var(--sub)}
+.co.g-우선{border-left-color:var(--good)}.co.g-보통{border-left-color:var(--mid)}.co.g-거르기{border-left-color:var(--bad)}
+.gco{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:5px 9px;margin:3px;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:0 0 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.empty{color:var(--sub);font-size:13px;padding:20px 0;text-align:center}
+footer{color:var(--sub);font-size:12px;padding:10px 0 40px}
+footer details summary{cursor:pointer}
+footer table{border-collapse:collapse;margin-top:8px}footer td{padding:2px 12px 2px 0}
+.hide{display:none!important}
+@media (max-width:900px){
+  .grid,.two{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .flow div:nth-child(3)::after{display:none}
+  .eco{grid-template-columns:1fr}
+  .eco .h{display:none}
+  .eco .kr::before{content:"국내";display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+  .eco .gl::before{content:"해외";display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+  .eco .ly{background:var(--soft)}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .brand h1{font-size:20px}.upd{margin-left:0;width:100%}
+  .it .tt{font-size:14.5px}
+  .labs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">
+    <div class="logo">R</div>
+    <div><h1>Robot Radar</h1><p>로봇 · 비전 · 로봇 파운데이션 모델 · Physical AI · LLM 데일리</p></div>
+    <div class="upd" id="upd"></div>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="제목·출처 검색 (예: SLAM, 휴머노이드, Figure)"></div>
+</header>
+<nav><div class="wrap tabs" id="tabs"></div></nav>
+<main class="wrap">
+  <div class="chips" id="cats"></div>
+  <section id="v-home"></section>
+  <section id="v-papers" class="hide"></section>
+  <section id="v-news" class="hide"></section>
+  <section id="v-comm" class="hide"></section>
+  <section id="v-labs" class="hide"></section>
+  <section id="v-eco" class="hide"></section>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script src="data/data.js"></script>
+<script>
+const D = window.RADAR || {items:[],ranking:[],labs:[],ecosystem:[],categories:{},status:{}};
+const CAT_COLOR = {robot:'var(--robot)',vision:'var(--vision)',rfm:'var(--rfm)',physical:'var(--physical)',llm:'var(--llm)'};
+const KIND = {paper:'논문',news:'뉴스',community:'커뮤니티',blog:'블로그'};
+const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
+const kwCat = Object.fromEntries(D.ranking.map(r=>[r.kw,r.cat]));
+const S = {tab:'home', cat:'all', kw:null, q:'', showAll:false, news:'all', comm:'community', labs:'all'};
+const TABS = [['home','홈'],['papers','논문'],['news','뉴스'],['comm','커뮤니티·블로그'],['labs','연구실'],['eco','생태계 지도']];
+
+const esc = s => (s??'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(iso){
+  if(!iso) return '';
+  const m = (Date.now()-new Date(iso))/60000;
+  if(m<60) return Math.max(1,Math.round(m))+'분 전';
+  if(m<1440) return Math.round(m/60)+'시간 전';
+  if(m<1440*30) return Math.round(m/1440)+'일 전';
+  return iso.slice(0,10);
+}
+const eng = i => i.kind==='news' ? 2 : 1+Math.log1p((i.score||0)+(i.comments||0));
+const catOk = i => S.cat==='all' || (i.cats||[]).includes(S.cat);
+const qOk = i => !S.q || (i.title+' '+(i.summary||'')+' '+i.source+' '+(i.keywords||[]).join(' ')).toLowerCase().includes(S.q);
+const pass = i => catOk(i) && qOk(i);
+
+function spark(arr){
+  if(!arr || arr.length<2) return '<svg class="spark" viewBox="0 0 64 22"><text x="64" y="15" text-anchor="end" font-size="9" fill="var(--sub)">추이 수집중</text></svg>';
+  const max=Math.max(...arr,1), w=64, h=22, step=w/(arr.length-1);
+  const pts=arr.map((v,k)=>`${(k*step).toFixed(1)},${(h-2-(v/max)*(h-4)).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linejoin="round" points="${pts}"/></svg>`;
+}
+function delta(r){
+  if(r.prev_rank==null) return D.series_days.length>1 ? '<span class="delta new">NEW</span>' : '<span class="delta same">–</span>';
+  const d=r.prev_rank-r.rank;
+  if(d>0) return `<span class="delta up">▲${d}</span>`;
+  if(d<0) return `<span class="delta down">▼${-d}</span>`;
+  return '<span class="delta same">–</span>';
+}
+function card(i, opt={}){
+  const score = i.score ? `<span class="badge ${eng(i)>5?'hot':''}">${i.score_label==='reddit top'?'TOP':'▲ '+i.score.toLocaleString()} ${i.score_label==='upvotes'?'추천':i.score_label==='points'?'점':''}</span>` : '';
+  const cm = i.comments ? `<span>댓글 ${i.comments}</span>` : '';
+  const disc = i.discussion ? `<a href="${esc(i.discussion)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">토론 보기</a>` : '';
+  const kws = (i.keywords||[]).slice(0,5).map(k=>`<button class="kwt" data-kw="${esc(k)}">#${esc(k)}</button>`).join('');
+  const authors = i.authors ? `<span>${esc(i.authors.slice(0,3).join(', '))}${i.authors.length>3?' 외':''}</span>` : '';
+  return `<div class="it"><a href="${esc(i.url)}" target="_blank" rel="noopener"><div class="tt">${esc(i.title)}</div></a>
+    <div class="meta"><span class="kind">${KIND[i.kind]||i.kind}</span><b>${esc(i.source)}</b><span>${ago(i.published)}</span>${score}${cm}${disc}${opt.authors?authors:''}</div>
+    ${opt.sum && i.summary ? `<div class="sum">${esc(i.summary)}</div>`:''}
+    ${kws?`<div class="kwtags">${kws}</div>`:''}</div>`;
+}
+const listHTML = (arr,opt,empty='조건에 맞는 글이 없어요') => arr.length ? `<div class="list">${arr.map(i=>card(i,opt)).join('')}</div>` : `<div class="empty">${empty}</div>`;
+
+function renderHome(){
+  const rk = D.ranking.filter(r=>S.cat==='all'||r.cat===S.cat);
+  const shown = S.showAll ? rk.slice(0,30) : rk.slice(0,12);
+  const rows = shown.map(r=>`<li class="${S.kw===r.kw?'on':''}" data-kw="${esc(r.kw)}">
+      <span class="rk">${r.rank}</span>
+      <span class="kwname"><span class="dot" style="background:${CAT_COLOR[r.cat]}"></span><span class="t">${esc(r.kw)}</span><span class="badge">${r.count}</span></span>
+      ${delta(r)}${spark(r.series)}</li>`).join('');
+  let items, title, desc;
+  if(S.kw){
+    const r = D.ranking.find(x=>x.kw===S.kw);
+    items = D.items.filter(i=>(i.keywords||[]).includes(S.kw) && qOk(i)).sort((a,b)=>eng(b)-eng(a)).slice(0,25);
+    title = `#${S.kw} 관련 인기글`; desc = `최근 글 ${r?r.count:0}건 중 반응(추천·점수·댓글)이 높은 순 · <a href="#" id="clr" style="color:var(--acc)">전체 보기</a>`;
+  } else {
+    // 분야별로 번갈아 섞기(라운드로빈) + 출처별 최대 6개: 한 출처·한 분야가 독식하지 않게
+    const pool = D.items.filter(pass).filter(i=>i.kind!=='news' && (i.keywords||[]).length).sort((a,b)=>eng(b)-eng(a));
+    const prim = i => kwCat[i.keywords[0]] || (i.cats||['etc'])[0];
+    const groups = {}; pool.forEach(i=>{(groups[prim(i)] ||= []).push(i);});
+    const order = Object.keys(groups).sort((a,b)=>eng(groups[b][0])-eng(groups[a][0]));
+    const perSrc = {}; items = [];
+    while(items.length<25 && order.some(c=>groups[c].length)){
+      for(const c of order){
+        while(groups[c].length){ const i=groups[c].shift(); if((perSrc[i.source]=(perSrc[i.source]||0)+1)<=6){ items.push(i); break; } }
+        if(items.length>=25) break;
+      }
+    }
+    title = '오늘의 인기글'; desc = '논문 추천수·해커뉴스 점수·댓글 수로 매긴 반응 순위예요. 한 출처·한 분야가 독식하지 않게 섞었어요. 키워드를 누르면 관련 글만 보여요.';
+  }
+  const hotNews = D.items.filter(pass).filter(i=>i.kind==='news').sort((a,b)=>new Date(b.published)-new Date(a.published)).slice(0,8);
+  document.getElementById('v-home').innerHTML = `<div class="grid">
+    <div>
+      <div class="card"><h2>실시간 키워드 순위</h2><p class="desc">최근 4일 글에서 언급량 × 반응으로 매긴 순위 · 그래프는 최근 2주 추이</p>
+        <ul class="rank" id="rank">${rows||'<li class="empty">데이터 없음</li>'}</ul>
+        ${rk.length>12?`<button class="more" id="more">${S.showAll?'접기':'30위까지 보기'}</button>`:''}</div>
+      <div class="card" style="margin-top:14px"><h2>지금 뜨는 뉴스</h2><p class="desc">국내외 최신 기사</p>${listHTML(hotNews,{})}</div>
+    </div>
+    <div class="card"><h2>${title}</h2><p class="desc">${desc}</p>${listHTML(items,{sum:true})}</div>
+  </div>`;
+}
+function renderPapers(){
+  const hf = D.items.filter(i=>i.source==='HF Daily Papers' && pass(i)).sort((a,b)=>b.score-a.score);
+  const ax = D.items.filter(i=>i.kind==='paper' && i.source!=='HF Daily Papers' && pass(i)).sort((a,b)=>new Date(b.published)-new Date(a.published));
+  document.getElementById('v-papers').innerHTML = `<div class="two">
+    <div class="card"><h2>HF 인기 논문</h2><p class="desc">Hugging Face Daily Papers · 연구자 추천순</p>${listHTML(hf,{sum:true,authors:false})}</div>
+    <div class="card"><h2>arXiv 최신 (로보틱스 · 3D 비전)</h2><p class="desc">cs.RO 전체 + cs.CV 중 SLAM·3DGS·로봇·포인트클라우드 · 최근 5일</p>${listHTML(ax,{authors:true})}</div></div>`;
+}
+function renderNews(){
+  let arr = D.items.filter(i=>i.kind==='news' && pass(i));
+  if(S.news!=='all') arr = arr.filter(i=>i.lang===S.news);
+  arr.sort((a,b)=>new Date(b.published)-new Date(a.published));
+  document.getElementById('v-news').innerHTML = `<div class="card">
+    <div class="seg">${[['all','전체'],['ko','국내'],['en','해외']].map(([k,l])=>`<button data-news="${k}" class="${S.news===k?'on':''}">${l}</button>`).join('')}</div>
+    ${listHTML(arr.slice(0,80),{sum:true})}</div>`;
+}
+function renderComm(){
+  let arr = D.items.filter(i=>i.kind===S.comm && pass(i));
+  arr.sort(S.comm==='community' ? (a,b)=>eng(b)-eng(a) : (a,b)=>new Date(b.published)-new Date(a.published));
+  document.getElementById('v-comm').innerHTML = `<div class="card">
+    <div class="seg">${[['community','커뮤니티 (해커뉴스·긱뉴스)'],['blog','개발자·연구 블로그']].map(([k,l])=>`<button data-comm="${k}" class="${S.comm===k?'on':''}">${l}</button>`).join('')}</div>
+    ${listHTML(arr.slice(0,80),{sum:S.comm==='blog'})}</div>`;
+}
+function renderLabs(){
+  let labs = D.labs.slice();
+  if(S.labs==='kr') labs = labs.filter(l=>l.country==='KR'); else if(S.labs==='global') labs = labs.filter(l=>l.country!=='KR');
+  if(S.q) labs = labs.filter(l=>(l.name+l.inst+l.pi+l.focus+l.papers.map(p=>p.title).join(' ')).toLowerCase().includes(S.q));
+  labs.sort((a,b)=>b.recent30-a.recent30);
+  const actColor = n => n>=5?'background:var(--acc-soft);color:var(--acc)':n>=1?'background:var(--soft)':'background:var(--soft);color:var(--sub)';
+  document.getElementById('v-labs').innerHTML = `
+    <div class="seg">${[['all','전체'],['kr','국내'],['global','해외']].map(([k,l])=>`<button data-labs="${k}" class="${S.labs===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="labs">${labs.map(l=>`<div class="card lab">
+      <div style="display:flex;align-items:center"><span class="flag">${l.country}</span><h3>${esc(l.name)}</h3><span class="act" style="${actColor(l.recent30)}">30일 논문 ${l.recent30}</span></div>
+      <div class="who">${esc(l.inst)} · ${esc(l.pi)}</div>
+      <div class="focus">${esc(l.focus)}</div>
+      <ul>${l.papers.slice(0,4).map(p=>`<li><span class="d">${(p.published||'').slice(0,10)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join('')||'<li class="empty">최근 논문 없음</li>'}
+      ${(l.news||[]).slice(0,2).map(n=>`<li><span class="d">뉴스</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></li>`).join('')}</ul>
+    </div>`).join('')}</div>`;
+}
+function renderEco(){
+  const E = D.ecosystem;
+  const q = S.q;
+  const hit = s => !q || s.toLowerCase().includes(q);
+  document.getElementById('v-eco').innerHTML = `
+    <div class="flow">${E.map(e=>`<div><b>${esc(e.layer)}</b>${esc(e.role)}</div>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--good)"></i>우선 후보 (퇴사율 낮음·자금 기반)</span><span><i style="background:var(--mid)"></i>보통 (성장 중·리스크 있음)</span><span><i style="background:var(--bad)"></i>거르기 (퇴사율 40%↑ 또는 침체)</span><span><i style="background:var(--none)"></i>미조사</span></div>
+    <div class="eco"><div class="h">층</div><div class="h">국내 기업</div><div class="h">해외 기업</div>
+    ${E.map(e=>`<div class="ly"><b>${esc(e.layer)}</b><span>${esc(e.role)}</span></div>
+      <div class="kr">${e.kr.filter(c=>hit(c.n+c.m)).map(c=>`<span class="co g-${esc(c.g)}">${esc(c.n)}<small>${esc(c.m)}</small></span>`).join('')}</div>
+      <div class="gl">${e.global.filter(hit).map(g=>`<span class="gco">${esc(g)}</span>`).join('')}</div>`).join('')}</div>
+    <p class="desc" style="margin-top:10px">국내 기업 평가는 2026-12-16 조사(국민연금 퇴사율, 공시, 블라인드·잡플래닛) 기준이에요. config.json의 ecosystem 항목에서 고칠 수 있어요.</p>`;
+}
+function renderCats(){
+  const cats = [['all','전체',null],...Object.entries(D.categories).map(([k,v])=>[k,v,CAT_COLOR[k]])];
+  document.getElementById('cats').innerHTML = cats.map(([k,l,c])=>`<button class="chip ${S.cat===k?'on':''}" data-cat="${k}">${c?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('');
+  document.getElementById('cats').classList.toggle('hide', S.tab==='labs'||S.tab==='eco');
+}
+function render(){
+  document.getElementById('tabs').innerHTML = TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
+  TABS.forEach(([k])=>document.getElementById('v-'+k).classList.toggle('hide',S.tab!==k));
+  renderCats();
+  ({home:renderHome,papers:renderPapers,news:renderNews,comm:renderComm,labs:renderLabs,eco:renderEco})[S.tab]();
+  const clr=document.getElementById('clr'); if(clr) clr.onclick=e=>{e.preventDefault();S.kw=null;render();};
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-cat],[data-kw],[data-news],[data-comm],[data-labs],#more');
+  if(!t) return;
+  if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo({top:0});}
+  else if(t.dataset.cat){S.cat=t.dataset.cat;S.kw=null;}
+  else if(t.dataset.kw){S.kw = (S.kw===t.dataset.kw && t.tagName==='LI') ? null : t.dataset.kw; S.tab='home'; if(t.tagName!=='LI') window.scrollTo({top:0,behavior:'smooth'});}
+  else if(t.dataset.news){S.news=t.dataset.news;}
+  else if(t.dataset.comm){S.comm=t.dataset.comm;}
+  else if(t.dataset.labs){S.labs=t.dataset.labs;}
+  else if(t.id==='more'){S.showAll=!S.showAll;}
+  render();
+});
+document.getElementById('q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render();});
+document.getElementById('upd').textContent = D.generated_kst ? `업데이트 ${D.generated_kst} KST · ${D.items.length}건` : '데이터 없음: python collect.py 실행';
+const st = Object.entries(D.status||{});
+document.getElementById('foot').innerHTML = `<details><summary>수집 상태 (${st.filter(([,v])=>v.startsWith('ok')).length}/${st.length} 정상)</summary><table>${st.map(([k,v])=>`<tr><td>${esc(k)}</td><td style="color:${v.startsWith('ok')?'var(--good)':'var(--bad)'}">${esc(v)}</td></tr>`).join('')}</table></details>
+  <p>반응 점수는 실제 조회수가 아니라 추천·점수·댓글 수예요 (조회수는 대부분 공개 API가 없어요).</p>`;
+render();
+</script>
+</body>
+</html>
