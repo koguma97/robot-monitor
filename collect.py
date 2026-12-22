@@ -226,6 +226,24 @@ def src_rss(conf):
 
 
 def src_openalex(conf):
+    """하루 1번만 새로 받고, 실패하면(무료 한도 429 등) 마지막 성공 결과를 쓴다."""
+    cache = DATA / "openalex_cache.json"
+    old = json.loads(cache.read_text()) if cache.exists() else None
+    if old and NOW - parse_date(old["fetched_at"]) < dt.timedelta(hours=12):
+        return old["items"]
+    try:
+        items = _openalex(conf)
+    except Exception:
+        if old:
+            return old["items"]
+        raise
+    if items:
+        DATA.mkdir(exist_ok=True)
+        cache.write_text(json.dumps({"fetched_at": NOW.isoformat(), "items": items}, ensure_ascii=False))
+    return items
+
+
+def _openalex(conf):
     """OpenAlex: 학회·저널·arXiv를 통틀어 최근 N일 논문을 피인용 순으로."""
     since = (NOW - dt.timedelta(days=conf.get("days", 90))).date().isoformat()
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode({
