@@ -37,6 +37,8 @@ def get(url, timeout=25, tries=2):
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read()
+                if body[:2] == b"\x1f\x8b":  # 요청 안 해도 gzip으로 주는 서버가 있다
+                    body = __import__("gzip").decompress(body)
                 if "xml" not in (r.headers.get("Content-Type") or "xml") and body.lstrip()[:1] == b"<" \
                         and b"<rss" not in body[:500] and b"<feed" not in body[:500]:
                     raise ValueError("피드 대신 HTML(로그인/차단 페이지)이 왔어요")
@@ -98,6 +100,10 @@ def parse_feed(raw):
         out.append((it.findtext("title"), (it.findtext("link") or "").strip(),
                     parse_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date")),
                     it.findtext("description") or "", src.text if src is not None else None))
+    R1, DC = "{http://purl.org/rss/1.0/}", "{http://purl.org/dc/elements/1.1/}"
+    for it in root.iter(R1 + "item"):  # RSS 1.0 (Science, Nature)
+        out.append((it.findtext(R1 + "title"), (it.findtext(R1 + "link") or "").strip(),
+                    parse_date(it.findtext(DC + "date")), it.findtext(R1 + "description") or "", None))
     for e in root.iter(ATOM + "entry"):
         link = None
         for l in e.findall(ATOM + "link"):
@@ -131,6 +137,10 @@ def arxiv_query(q, max_results):
         "max_results": max_results})
     root = ET.fromstring(get(url, timeout=40))
     res = []
+    R1, DC = "{http://purl.org/rss/1.0/}", "{http://purl.org/dc/elements/1.1/}"
+    for it in root.iter(R1 + "item"):  # RSS 1.0 (Science, Nature)
+        out.append((it.findtext(R1 + "title"), (it.findtext(R1 + "link") or "").strip(),
+                    parse_date(it.findtext(DC + "date")), it.findtext(R1 + "description") or "", None))
     for e in root.iter(ATOM + "entry"):
         authors = [a.findtext(ATOM + "name") for a in e.findall(ATOM + "author")]
         res.append({"title": e.findtext(ATOM + "title"), "url": e.findtext(ATOM + "id"),
@@ -207,10 +217,32 @@ def src_gnews(queries):
 def src_rss(conf):
     out = []
     for t, u, d, s, _ in parse_feed(get(conf["url"]))[:40]:
-        age = dt.timedelta(days={"blog": 14, "news": 7}.get(conf["kind"], 4))
+        age = dt.timedelta(days={"blog": 14, "news": 7, "paper": 60}.get(conf["kind"], 4))
         if fresh(d, age):
             out.append(item(t, u, conf["name"], conf["kind"], lang=conf.get("lang", "en"), published=d,
-                            summary=s, extra={"_filter": conf.get("filter", False)}))
+                            summary=s, extra={"_filter": conf.get("filter", False),
+                                              **({"via": "journal"} if conf.get("journal") else {})}))
+    return out
+
+
+def src_openalex(conf):
+    """OpenAlex: 학회·저널·arXiv를 통틀어 최근 N일 논문을 피인용 순으로."""
+    since = (NOW - dt.timedelta(days=conf.get("days", 90))).date().isoformat()
+    url = "https://api.openalex.org/works?" + urllib.parse.urlencode({
+        "filter": f"title_and_abstract.search:{conf['query']},from_publication_date:{since},"
+                  f"to_publication_date:{NOW.date().isoformat()},type:!paratext",
+        "sort": "cited_by_count:desc", "per-page": conf.get("per_page", 40),
+        "select": "id,doi,title,publication_date,cited_by_count,primary_location,type,authorships"})
+    out = []
+    for w in json.loads(get(url, timeout=40))["results"]:
+        loc = w.get("primary_location") or {}
+        venue = (loc.get("source") or {}).get("display_name") or "기타"
+        link = loc.get("landing_page_url") or w.get("doi") or w["id"]
+        authors = [a["author"]["display_name"] for a in (w.get("authorships") or [])[:6] if a.get("author")]
+        out.append(item(w.get("title") or "", link, venue, "paper",
+                        published=parse_date(w.get("publication_date")), score=w.get("cited_by_count", 0),
+                        score_label="citations", extra={"via": "openalex", "authors": authors,
+                                                        "ptype": w.get("type")}))
     return out
 
 
@@ -246,7 +278,8 @@ def engagement(it):
 def rank_keywords(items, prev):
     agg = {}
     # 키워드 순위는 최근 4일 글만으로 계산 (블로그 14일치가 순위를 왜곡하지 않게)
-    items = [x for x in items if fresh(parse_date(x["published"]) if x["published"] else None)]
+    items = [x for x in items if x["published"] and x.get("via") != "openalex"
+             and fresh(parse_date(x["published"]))]
     for it in items:
         w = engagement(it)
         for kw in it["keywords"]:
@@ -266,7 +299,114 @@ def rank_keywords(items, prev):
     return out
 
 
+# ---------------------------------------------------------------- word cloud
+STOP = set("""a an the and or of to in on for with by from at as is are was were be been being it its this that
+these those i you he she we they my your our their me us them not no yes but if then so than too very can could will
+would should may might must do does did done have has had having just about into over under after before again more
+most some any all each other such only own same also how what when where which who whom why new show hn ask tell via
+using use used vs versus now get gets got make makes made one two three first last best way ways need needs don't
+doesn't can't isn't it's i'm you're what's here there out up down off let lets like want going year years day days
+week time times inside without within through every per still really even much many back free big small good bad
+better worse people thing things look looks part his her him than across our you'd we're they're don't de la el pdf
+introducing announcing building build built help helps work works working run runs running based part via vs ai
+model models research open faster scale release released releases launch launches launched update updates guide
+tutorial study paper papers report says said year's week's today latest vs. why's isn't let's company companies
+startup now available official blog post series inc ceo mb html measuring decisions""".split())
+STOP_KO = set("위한 대한 통해 있는 하는 했다 한다 위해 이번 지난 오늘 관련 기반 활용 발표 공개 출시 이후 가장 함께 모든 다양한 있다 없다 "
+              "그리고 하지만 어떻게 무엇 정말 이제 우리 정리 소개 사용 방법 가능 대해 지원 시작 기능 위한 같은 다른 경우 등의 것은".split())
+JOSA = __import__("re").compile(r"(으로부터|에서는|으로는|에서|으로|에게|까지|부터|이나|이라는|라는|하는|했다|한다|합니다|이다|의|은|는|이|가|을|를|에|와|과|도|로|만)$")
+
+
+def word_cloud(items, kind, top=70):
+    term_cat = []
+    for k in CFG["keywords"]:
+        for term in k["terms"]:
+            tl = term.lower()
+            pat = re.compile(rf"(?<![a-z0-9]){re.escape(tl)}(?![a-z0-9])" if re.match(r"^[a-z0-9 .\-π]+$", tl)
+                             else re.escape(tl), re.I)
+            term_cat.append((tl, k["cat"], pat))
+    agg, disp, cat_of, proper, lower = {}, {}, {}, {}, {}
+    for it in items:
+        if it["kind"] not in kind:
+            continue
+        title, w, seen, covered = it["title"], engagement(it), set(), set()
+        words = re.findall(r"[A-Za-z][A-Za-z']{3,}", title)
+        titlecase = words and sum(x[0].isupper() for x in words) / len(words) > 0.6
+        for tl, cat, pat in term_cat:
+            m = pat.search(title)
+            if m:
+                key = tl
+                seen.add(key); cat_of[key] = cat
+                disp.setdefault(key, {}).setdefault(m.group(0), 0)
+                disp[key][m.group(0)] += 1
+                covered.update(tl.split())
+        for tok in re.findall(r"[A-Za-z][A-Za-z0-9.+#\-]*[A-Za-z0-9+#]|[가-힣]{2,}", title):
+            if re.match(r"[가-힣]", tok):
+                tok = JOSA.sub("", tok) if len(tok) > 2 else tok
+                if len(tok) < 2 or tok in STOP_KO:
+                    continue
+            low = tok.lower().rstrip(".")
+            if len(low) < 2 or low in STOP or low in covered or low.isdigit():
+                continue
+            if re.match(r"[A-Za-z]", tok):
+                # 고유명사·기술 용어만: 대문자 섞임(ChatGPT, RTX), 숫자·기호(GPT-5), 문장형 제목 중간의 대문자 단어
+                if re.search(r"[A-Z].*[A-Z]|[0-9+#]", tok[1:] if tok[0].isupper() else tok) or "-" in tok:
+                    proper[low] = proper.get(low, 0) + 1
+                elif tok[0].isupper() and not titlecase and not title.startswith(tok):
+                    proper[low] = proper.get(low, 0) + 1
+                elif tok[0].islower():
+                    lower[low] = lower.get(low, 0) + 1
+            else:
+                proper[low] = proper.get(low, 0) + 1
+            seen.add(low)
+            disp.setdefault(low, {}).setdefault(tok.rstrip("."), 0)
+            disp[low][tok.rstrip(".")] += 1
+        for key in seen:
+            a = agg.setdefault(key, [0.0, 0])
+            a[0] += w
+            a[1] += 1
+    out = []
+    for key, (score, cnt) in agg.items():
+        if cnt < 2 and key not in cat_of:
+            continue
+        if key not in cat_of and (not proper.get(key) or lower.get(key, 0) > proper.get(key, 0)):
+            continue
+        word = max(disp[key].items(), key=lambda x: x[1])[0]
+        out.append([word, round(score, 2), cat_of.get(key), cnt])
+    out.sort(key=lambda x: -x[1])
+    return out[:top]
+
+
 # ---------------------------------------------------------------- labs
+LAB_CACHE = DATA / "labs_cache.json"
+
+
+def count_recent(lab):
+    ages = [NOW - parse_date(p["published"]) for p in lab["papers"] if p["published"]]
+    lab["recent30"] = sum(1 for a in ages if a <= dt.timedelta(days=30))
+    lab["recent90"] = sum(1 for a in ages if a <= dt.timedelta(days=90))
+
+
+def collect_labs_cached():
+    key = hashlib.sha1(json.dumps([{k: v for k, v in l.items() if k != "news_keys"} for l in CFG["labs"]],
+                                  sort_keys=True).encode()).hexdigest()[:10]
+    if LAB_CACHE.exists():
+        c = json.loads(LAB_CACHE.read_text())
+        age = NOW - parse_date(c["fetched_at"])
+        if c.get("key") == key and age < dt.timedelta(hours=20):
+            status["연구실"] = f"ok {len(c['labs'])} (캐시, {int(age.total_seconds() // 3600)}시간 전)"
+            for lab in c["labs"]:  # 한 달·3개월 집계는 매번 다시 계산
+                count_recent(lab)
+            return c["labs"]
+    labs = collect_labs()
+    ok = sum(1 for l in labs if not l["error"])
+    status["연구실"] = f"ok {ok}/{len(labs)}"
+    if ok >= len(labs) * 0.7:
+        LAB_CACHE.write_text(json.dumps({"key": key, "fetched_at": NOW.isoformat(), "labs": labs},
+                                        ensure_ascii=False))
+    return labs
+
+
 def collect_labs():
     labs = []
     for i, lab in enumerate(CFG["labs"]):
@@ -274,7 +414,7 @@ def collect_labs():
             time.sleep(3.2)
         papers, err = [], None
         try:
-            for r in arxiv_query(lab["arxiv"], 8):
+            for r in arxiv_query(lab["arxiv"], 30):
                 papers.append({"title": clean(r["title"], 200), "url": r["url"],
                                "published": r["published"].isoformat() if r["published"] else None,
                                "authors": r["authors"][:5]})
@@ -282,7 +422,8 @@ def collect_labs():
             err = str(e)[:80]
         recent30 = sum(1 for p in papers if p["published"] and NOW - parse_date(p["published"]) <= dt.timedelta(days=30))
         labs.append({**{k: lab[k] for k in ("name", "inst", "country", "pi", "focus")},
-                     "papers": papers, "recent30": recent30, "error": err})
+                     "papers": papers[:30], "recent30": recent30, "error": err})
+        count_recent(labs[-1])
 
     def lab_news(lab):
         try:
@@ -313,6 +454,7 @@ def run(name, fn, *args):
 def main():
     s = CFG["sources"]
     jobs = [("HF Daily Papers", src_hf_daily, s["hf_daily"]), ("Hacker News", src_hn, s["hn_queries"]),
+            ("OpenAlex 피인용", src_openalex, s["openalex"]),
             ("Google News", src_gnews, s["gnews"])]
     if s.get("reddit"):
         jobs.append(("Reddit", src_reddit, s["reddit"]))
@@ -321,7 +463,15 @@ def main():
         futs = [ex.submit(run, n, f, a) for n, f, a in jobs]
         arxiv = run("arXiv", src_arxiv, s["arxiv"])
         items = arxiv + [x for f in futs for x in f.result()]
-    labs = collect_labs()
+    labs = collect_labs_cached()
+    # 연구실 뉴스: 교수 이름·연구실 이름이 제목에 있는 기사만 (동명이인·엉뚱한 기사 제거)
+    cfg_by = {(l["name"], l["pi"]): l for l in CFG["labs"]}
+    for lab in labs:
+        pi = lab["pi"].split("(")[0].split("·")[0].strip()
+        keys = [pi] if re.search(r"[가-힣]", pi) else [pi.split()[-1]]
+        keys += [lab["name"]] if len(lab["name"]) > 4 and "교수팀" not in lab["name"] else []
+        extra = (cfg_by.get((lab["name"], lab["pi"])) or {}).get("news_keys", [])
+        lab["news"] = [n for n in lab.get("news", []) if any(k.lower() in n["title"].lower() for k in keys + extra)]
 
     pats = compile_keywords()
     tag(items, pats)
@@ -361,6 +511,8 @@ def main():
         "generated_at": NOW.isoformat(), "generated_kst": NOW.astimezone(KST).strftime("%Y-%m-%d %H:%M"),
         "categories": CFG["categories"], "ranking": ranking, "items": items, "labs": labs,
         "ecosystem": CFG["ecosystem"], "series_days": days, "status": status,
+        "wordcloud": {"community": word_cloud(items, {"community"}), "blog": word_cloud(items, {"blog"}),
+                      "all": word_cloud(items, {"community", "blog"})},
     }
     DATA.mkdir(exist_ok=True)
     (DATA / "latest.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")

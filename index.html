@@ -106,8 +106,32 @@ footer{color:var(--sub);font-size:12px;padding:10px 0 40px}
 footer details summary{cursor:pointer}
 footer table{border-collapse:collapse;margin-top:8px}footer td{padding:2px 12px 2px 0}
 .hide{display:none!important}
+.labhd{display:flex;align-items:center;flex-wrap:wrap;row-gap:6px}
+.labhd h3{min-width:0}
+.flag,.act{white-space:nowrap;flex:none}
+.more.sm{width:auto;margin:6px 3px 0;padding:5px 12px;font-size:12.5px}
+.rh{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:18px;font-weight:900}
+.rh:first-child{margin-top:4px}
+.rh span{font-size:12.5px;font-weight:500;color:var(--sub)}
+.seg{flex-wrap:wrap}
+.seg .n{font:500 10.5px "Roboto Mono",monospace;color:var(--sub);margin-left:3px}
+.cloudwrap{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;margin-bottom:14px}
+.cloud{position:relative;height:360px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at center,var(--soft) 0%,transparent 70%)}
+.wc{position:absolute;border:0;background:none;padding:0 3px;line-height:1.1;cursor:pointer;white-space:nowrap;font-family:"Noto Sans KR";letter-spacing:-.02em;transition:transform .15s,opacity .15s;opacity:.92}
+.wc:hover{transform:scale(1.08);opacity:1}
+.wc.on{outline:2px solid var(--acc);border-radius:6px;opacity:1}
+.cloud.filtered .wc:not(.on){opacity:.35}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:20px 1fr 34px;gap:8px;align-items:center;font-size:13px;padding:5px 4px;cursor:pointer;border-radius:8px}
+.bars li:hover{background:var(--soft)}
+.bars .bar{position:relative;height:24px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bars .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;opacity:.22}
+.bars .bar b{position:relative;line-height:24px;padding-left:8px;font-weight:500;white-space:nowrap}
+.bars .c{font:500 11px "Roboto Mono",monospace;color:var(--sub);text-align:right}
+.cnt{font-size:12px;color:var(--sub);font-weight:400;margin-left:4px}
 @media (max-width:900px){
-  .grid,.two{grid-template-columns:1fr}
+  .grid,.two,.cloudwrap{grid-template-columns:1fr}
+  .cloud{height:300px}
   .flow{grid-template-columns:repeat(3,1fr)}
   .flow div:nth-child(3)::after{display:none}
   .eco{grid-template-columns:1fr}
@@ -152,7 +176,12 @@ const CAT_COLOR = {robot:'var(--robot)',vision:'var(--vision)',rfm:'var(--rfm)',
 const KIND = {paper:'논문',news:'뉴스',community:'커뮤니티',blog:'블로그'};
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const kwCat = Object.fromEntries(D.ranking.map(r=>[r.kw,r.cat]));
-const S = {tab:'home', cat:'all', kw:null, q:'', showAll:false, news:'all', comm:'community', labs:'all'};
+const S = {tab:'home', cat:'all', kw:null, q:'', showAll:false, news:'all', comm:'community', labs:'all',
+  paper:'hot', journal:'all', labsOpen:{}, ecoOpen:{}, ecoAll:false, wc:null};
+const REGIONS = [['kr','한국'],['us','미국'],['cn','중국'],['uk','영국'],['eu','유럽'],['etc','아시아·기타']];
+const CNAME = {KR:'한국',US:'미국',CN:'중국',HK:'홍콩',UK:'영국',CH:'스위스',DE:'독일',FR:'프랑스',SE:'스웨덴',IT:'이탈리아',NL:'네덜란드',ES:'스페인',JP:'일본',SG:'싱가포르',CA:'캐나다'};
+const regionOf = c => c==='KR'?'kr':c==='US'?'us':(c==='CN'||c==='HK')?'cn':c==='UK'?'uk':['CH','DE','FR','IT','NL','SE','ES','AT','DK'].includes(c)?'eu':'etc';
+const PTYPE = {'conference-paper':'학회 논문','article':'저널 논문','preprint':'프리프린트','review':'리뷰 논문'};
 const TABS = [['home','홈'],['papers','논문'],['news','뉴스'],['comm','커뮤니티·블로그'],['labs','연구실'],['eco','생태계 지도']];
 
 const esc = s => (s??'').toString().replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -183,13 +212,15 @@ function delta(r){
   return '<span class="delta same">–</span>';
 }
 function card(i, opt={}){
-  const score = i.score ? `<span class="badge ${eng(i)>5?'hot':''}">${i.score_label==='reddit top'?'TOP':'▲ '+i.score.toLocaleString()} ${i.score_label==='upvotes'?'추천':i.score_label==='points'?'점':''}</span>` : '';
+  const score = !i.score ? '' : i.score_label==='citations' ? `<span class="badge ${i.score>=50?'hot':''}">인용 ${i.score.toLocaleString()}회</span>`
+    : `<span class="badge ${eng(i)>5?'hot':''}">${i.score_label==='reddit top'?'TOP':'▲ '+i.score.toLocaleString()} ${i.score_label==='upvotes'?'추천':i.score_label==='points'?'점':''}</span>`;
+  const kindL = i.via==='openalex' ? (PTYPE[i.ptype]||'논문') : i.via==='journal' ? '저널' : (KIND[i.kind]||i.kind);
   const cm = i.comments ? `<span>댓글 ${i.comments}</span>` : '';
   const disc = i.discussion ? `<a href="${esc(i.discussion)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">토론 보기</a>` : '';
   const kws = (i.keywords||[]).slice(0,5).map(k=>`<button class="kwt" data-kw="${esc(k)}">#${esc(k)}</button>`).join('');
   const authors = i.authors ? `<span>${esc(i.authors.slice(0,3).join(', '))}${i.authors.length>3?' 외':''}</span>` : '';
   return `<div class="it"><a href="${esc(i.url)}" target="_blank" rel="noopener"><div class="tt">${esc(i.title)}</div></a>
-    <div class="meta"><span class="kind">${KIND[i.kind]||i.kind}</span><b>${esc(i.source)}</b><span>${ago(i.published)}</span>${score}${cm}${disc}${opt.authors?authors:''}</div>
+    <div class="meta"><span class="kind">${kindL}</span><b>${esc(i.source)}</b><span>${ago(i.published)}</span>${score}${cm}${disc}${opt.authors?authors:''}</div>
     ${opt.sum && i.summary ? `<div class="sum">${esc(i.summary)}</div>`:''}
     ${kws?`<div class="kwtags">${kws}</div>`:''}</div>`;
 }
@@ -209,7 +240,7 @@ function renderHome(){
     title = `#${S.kw} 관련 인기글`; desc = `최근 글 ${r?r.count:0}건 중 반응(추천·점수·댓글)이 높은 순 · <a href="#" id="clr" style="color:var(--acc)">전체 보기</a>`;
   } else {
     // 분야별로 번갈아 섞기(라운드로빈) + 출처별 최대 6개: 한 출처·한 분야가 독식하지 않게
-    const pool = D.items.filter(pass).filter(i=>i.kind!=='news' && (i.keywords||[]).length).sort((a,b)=>eng(b)-eng(a));
+    const pool = D.items.filter(pass).filter(i=>i.kind!=='news' && !i.via && (i.keywords||[]).length).sort((a,b)=>eng(b)-eng(a));
     const prim = i => kwCat[i.keywords[0]] || (i.cats||['etc'])[0];
     const groups = {}; pool.forEach(i=>{(groups[prim(i)] ||= []).push(i);});
     const order = Object.keys(groups).sort((a,b)=>eng(groups[b][0])-eng(groups[a][0]));
@@ -234,11 +265,28 @@ function renderHome(){
   </div>`;
 }
 function renderPapers(){
-  const hf = D.items.filter(i=>i.source==='HF Daily Papers' && pass(i)).sort((a,b)=>b.score-a.score);
-  const ax = D.items.filter(i=>i.kind==='paper' && i.source!=='HF Daily Papers' && pass(i)).sort((a,b)=>new Date(b.published)-new Date(a.published));
-  document.getElementById('v-papers').innerHTML = `<div class="two">
-    <div class="card"><h2>HF 인기 논문</h2><p class="desc">Hugging Face Daily Papers · 연구자 추천순</p>${listHTML(hf,{sum:true,authors:false})}</div>
-    <div class="card"><h2>arXiv 최신 (로보틱스 · 3D 비전)</h2><p class="desc">cs.RO 전체 + cs.CV 중 SLAM·3DGS·로봇·포인트클라우드 · 최근 5일</p>${listHTML(ax,{authors:true})}</div></div>`;
+  const seg = `<div class="seg">${[['hot','인기·주목 논문'],['journal','학술지 최신호'],['arxiv','arXiv 최신']].map(([k,l])=>`<button data-paper="${k}" class="${S.paper===k?'on':''}">${l}</button>`).join('')}</div>`;
+  let body;
+  if(S.paper==='hot'){
+    const hf = D.items.filter(i=>i.source==='HF Daily Papers' && pass(i)).sort((a,b)=>b.score-a.score);
+    const oa = D.items.filter(i=>i.via==='openalex' && pass(i)).sort((a,b)=>b.score-a.score);
+    body = `<div class="two">
+      <div class="card"><h2>오늘 연구자들이 추천한 논문</h2><p class="desc">Hugging Face Daily Papers · 추천수 순 · 최근 며칠</p>${listHTML(hf,{sum:true})}</div>
+      <div class="card"><h2>최근 3개월 가장 많이 인용된 논문</h2><p class="desc">OpenAlex 기준 · 학회(ICML·CVPR·CoRL 등)·저널·arXiv 통틀어 로봇·SLAM·VLA 관련 · 인용 순</p>${listHTML(oa,{authors:true})}</div></div>`;
+  } else if(S.paper==='journal'){
+    const all = D.items.filter(i=>i.via==='journal' && pass(i));
+    const names = [...new Set(all.map(i=>i.source))];
+    const cnt = n => all.filter(i=>i.source===n).length;
+    let arr = S.journal==='all' ? all : all.filter(i=>i.source===S.journal);
+    arr = arr.map((x,k)=>[x,k]).sort((a,b)=>(b[0].published?new Date(b[0].published):0)-(a[0].published?new Date(a[0].published):0)||a[1]-b[1]).map(x=>x[0]);
+    body = `<div class="card"><h2>학술지 최신호</h2><p class="desc">Science Robotics · Nature Machine Intelligence · IEEE T-RO · RA-L · TPAMI(로봇·비전 관련만) · RAS · Autonomous Robots · Frontiers · arXiv와 제목이 같은 논문은 한 번만 보여요</p>
+      <div class="chips" style="padding-top:0"><button class="chip ${S.journal==='all'?'on':''}" data-journal="all">전체 <span class="cnt">${all.length}</span></button>${names.map(n=>`<button class="chip ${S.journal===n?'on':''}" data-journal="${esc(n)}">${esc(n)} <span class="cnt">${cnt(n)}</span></button>`).join('')}</div>
+      ${listHTML(arr.slice(0,120),{sum:true})}</div>`;
+  } else {
+    const ax = D.items.filter(i=>i.kind==='paper' && i.source.startsWith('arXiv') && pass(i)).sort((a,b)=>new Date(b.published)-new Date(a.published));
+    body = `<div class="card"><h2>arXiv 최신 (로보틱스 · 3D 비전)</h2><p class="desc">cs.RO 전체 + cs.CV 중 SLAM·3DGS·로봇·포인트클라우드 · 최근 5일</p>${listHTML(ax,{authors:true})}</div>`;
+  }
+  document.getElementById('v-papers').innerHTML = seg + body;
 }
 function renderNews(){
   let arr = D.items.filter(i=>i.kind==='news' && pass(i));
@@ -248,41 +296,107 @@ function renderNews(){
     <div class="seg">${[['all','전체'],['ko','국내'],['en','해외']].map(([k,l])=>`<button data-news="${k}" class="${S.news===k?'on':''}">${l}</button>`).join('')}</div>
     ${listHTML(arr.slice(0,80),{sum:true})}</div>`;
 }
+const wcMatch = (i,w) => (i.keywords||[]).includes(w) || i.title.toLowerCase().includes(w.toLowerCase());
+const PALETTE = ['var(--ink)','var(--sub)','#b8743c','#5f7f8c','#8a6fb0'];
+function layoutCloud(el, words){
+  if(!el || !words.length){ if(el) el.innerHTML='<div class="empty">아직 데이터가 부족해요</div>'; return; }
+  const W = el.clientWidth, H = el.clientHeight, small = W < 520;
+  const ctx = document.createElement('canvas').getContext('2d');
+  const sq = words.map(w=>Math.sqrt(w[1])), mx = Math.max(...sq), mn = Math.min(...sq);
+  const placed = []; let html = '';
+  words.forEach(([word,score,cat,cnt],k)=>{
+    const r = (Math.sqrt(score)-mn)/((mx-mn)||1);
+    const size = Math.round(small ? 12+r*26 : 13+r*46), wt = size>30?900:size>19?700:500;
+    ctx.font = `${wt} ${size}px "Noto Sans KR", sans-serif`;
+    const w = ctx.measureText(word).width + 8, h = size*1.15;
+    let spot = null;
+    for(let s=0; s<2600 && !spot; s++){
+      const ang = s*0.17, rad = 1.9*ang;
+      const x = W/2 + rad*Math.cos(ang)*(W/H) - w/2, y = H/2 + rad*Math.sin(ang) - h/2;
+      if(x<2||y<2||x+w>W-2||y+h>H-2) continue;
+      if(!placed.some(p=>x<p.x+p.w && x+w>p.x && y<p.y+p.h && y+h>p.y)) spot={x,y,w,h};
+    }
+    if(!spot) return;
+    placed.push(spot);
+    const color = cat ? CAT_COLOR[cat] : PALETTE[(word.length+k)%PALETTE.length];
+    html += `<button class="wc ${S.wc===word?'on':''}" data-wc="${esc(word)}" title="${cnt}개 글에서 언급" style="left:${spot.x.toFixed(0)}px;top:${spot.y.toFixed(0)}px;font-size:${size}px;font-weight:${wt};color:${color}">${esc(word)}</button>`;
+  });
+  el.innerHTML = html;
+  el.classList.toggle('filtered', !!S.wc);
+}
 function renderComm(){
+  const words = ((D.wordcloud||{})[S.comm]||[]);
+  const top = words.slice(0,10), tmax = top.length ? top[0][1] : 1;
   let arr = D.items.filter(i=>i.kind===S.comm && pass(i));
+  if(S.wc) arr = arr.filter(i=>wcMatch(i,S.wc));
   arr.sort(S.comm==='community' ? (a,b)=>eng(b)-eng(a) : (a,b)=>new Date(b.published)-new Date(a.published));
-  document.getElementById('v-comm').innerHTML = `<div class="card">
+  const label = S.comm==='community' ? '해커뉴스·긱뉴스' : '개발자·연구 블로그';
+  document.getElementById('v-comm').innerHTML = `
     <div class="seg">${[['community','커뮤니티 (해커뉴스·긱뉴스)'],['blog','개발자·연구 블로그']].map(([k,l])=>`<button data-comm="${k}" class="${S.comm===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="cloudwrap">
+      <div class="card"><h2>지금 ${label}에서 많이 나오는 말</h2><p class="desc">글 제목에 자주 나온 단어예요. 클수록 많이 언급되고 반응(점수·댓글)도 컸어요. 색깔 단어는 관심 분야 키워드(주황 로봇 · 청록 비전 · 보라 파운데이션 모델 · 빨강 Physical AI · 파랑 LLM)예요. 누르면 관련 글만 보여요.</p>
+        <div class="cloud" id="cloud"></div></div>
+      <div class="card"><h2>언급 TOP 10</h2><p class="desc">숫자는 언급된 글 수</p>
+        <ul class="bars">${top.map(([w,s,c,n],k)=>`<li data-wc="${esc(w)}"><span class="rk" style="font-size:13px">${k+1}</span><span class="bar"><i style="width:${(s/tmax*100).toFixed(0)}%;background:${c?CAT_COLOR[c]:'var(--ink)'}"></i><b>${esc(w)}</b></span><span class="c">${n}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="card"><h2>${S.wc?`'${esc(S.wc)}' 관련 글 <a href="#" id="wcclr" style="font-size:12.5px;color:var(--acc);font-weight:500">전체 보기</a>`:(S.comm==='community'?'반응 많은 순':'최신 순')}</h2>
     ${listHTML(arr.slice(0,80),{sum:S.comm==='blog'})}</div>`;
+  layoutCloud(document.getElementById('cloud'), words);
+  const c=document.getElementById('wcclr'); if(c) c.onclick=e=>{e.preventDefault();S.wc=null;render();};
+}
+function labCard(l){
+  const n = l.recent30, act = n>=5?'background:var(--acc-soft);color:var(--acc)':n>=1?'background:var(--soft)':'background:var(--soft);color:var(--sub)';
+  const badge = l.error ? '논문 확인 실패' : n>=30 ? '최근 한 달 논문 30편 이상' : `최근 한 달 논문 ${n}편`;
+  return `<div class="card lab">
+    <div class="labhd"><span class="flag">${CNAME[l.country]||l.country}</span><h3>${esc(l.name)}</h3><span class="act" style="${act}">${badge}</span></div>
+    <div class="who">${esc(l.inst)} · ${esc(l.pi)}${l.recent90!=null&&!l.error?` · 최근 3개월 ${l.recent90>=30?'30편 이상':l.recent90+'편'}`:''}</div>
+    <div class="focus">${esc(l.focus)}</div>
+    <ul>${l.papers.slice(0,4).map(p=>`<li><span class="d">${(p.published||'').slice(0,10)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join('')||'<li class="empty">최근 논문 없음</li>'}
+    ${(l.news||[]).slice(0,2).map(x=>`<li><span class="d">뉴스</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ul></div>`;
 }
 function renderLabs(){
   let labs = D.labs.slice();
-  if(S.labs==='kr') labs = labs.filter(l=>l.country==='KR'); else if(S.labs==='global') labs = labs.filter(l=>l.country!=='KR');
   if(S.q) labs = labs.filter(l=>(l.name+l.inst+l.pi+l.focus+l.papers.map(p=>p.title).join(' ')).toLowerCase().includes(S.q));
   labs.sort((a,b)=>b.recent30-a.recent30);
-  const actColor = n => n>=5?'background:var(--acc-soft);color:var(--acc)':n>=1?'background:var(--soft)':'background:var(--soft);color:var(--sub)';
-  document.getElementById('v-labs').innerHTML = `
-    <div class="seg">${[['all','전체'],['kr','국내'],['global','해외']].map(([k,l])=>`<button data-labs="${k}" class="${S.labs===k?'on':''}">${l}</button>`).join('')}</div>
-    <div class="labs">${labs.map(l=>`<div class="card lab">
-      <div style="display:flex;align-items:center"><span class="flag">${l.country}</span><h3>${esc(l.name)}</h3><span class="act" style="${actColor(l.recent30)}">30일 논문 ${l.recent30}</span></div>
-      <div class="who">${esc(l.inst)} · ${esc(l.pi)}</div>
-      <div class="focus">${esc(l.focus)}</div>
-      <ul>${l.papers.slice(0,4).map(p=>`<li><span class="d">${(p.published||'').slice(0,10)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join('')||'<li class="empty">최근 논문 없음</li>'}
-      ${(l.news||[]).slice(0,2).map(n=>`<li><span class="d">뉴스</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></li>`).join('')}</ul>
-    </div>`).join('')}</div>`;
+  const by = r => labs.filter(l=>regionOf(l.country)===r);
+  const seg = `<div class="seg"><button data-labs="all" class="${S.labs==='all'?'on':''}">전체<span class="n">${labs.length}</span></button>${REGIONS.map(([k,l])=>`<button data-labs="${k}" class="${S.labs===k?'on':''}">${l}<span class="n">${by(k).length}</span></button>`).join('')}</div>`;
+  const regs = S.labs==='all' ? REGIONS : REGIONS.filter(([k])=>k===S.labs);
+  const LIMIT = 6;
+  const html = regs.map(([k,name])=>{
+    const L = by(k); if(!L.length) return '';
+    const open = S.labs!=='all' || S.labsOpen[k] || S.q;
+    const shown = open ? L : L.slice(0,LIMIT);
+    const sum = L.reduce((s,l)=>s+Math.min(l.recent30,30),0);
+    return `<h3 class="rh">${name}<span>${L.length}곳 · 최근 한 달 논문 합계 ${sum}편 · 활동 많은 순</span></h3>
+      <div class="labs">${shown.map(labCard).join('')}</div>
+      ${L.length>LIMIT && S.labs==='all' && !S.q ? `<button class="more" data-labsmore="${k}">${S.labsOpen[k]?'접기':`${name} 연구실 ${L.length-LIMIT}곳 더보기`}</button>`:''}`;
+  }).join('');
+  document.getElementById('v-labs').innerHTML = seg + (html || '<div class="empty">검색 결과가 없어요</div>') +
+    '<p class="desc" style="margin-top:14px">논문 수는 arXiv에 올라온 해당 교수 공저 논문 기준이에요(학회·저널에만 낸 논문은 빠질 수 있어요). 연구실 목록은 config.json의 labs에서 더하고 뺄 수 있어요.</p>';
 }
+const GORD = {'우선':0,'보통':1,'미조사':2,'거르기':3};
 function renderEco(){
-  const E = D.ecosystem;
-  const q = S.q;
+  const E = D.ecosystem, q = S.q, LIM = 6;
   const hit = s => !q || s.toLowerCase().includes(q);
+  const nkr = E.reduce((s,e)=>s+e.kr.length,0), ngl = E.reduce((s,e)=>s+e.global.length,0);
+  const rows = E.map(e=>{
+    const kr = e.kr.filter(c=>hit(c.n+c.m)).sort((a,b)=>GORD[a.g]-GORD[b.g]);
+    const gl = e.global.filter(hit);
+    const open = S.ecoAll || S.ecoOpen[e.layer] || q;
+    const krS = open ? kr : kr.slice(0,LIM), glS = open ? gl : gl.slice(0,LIM);
+    const hk = kr.length-krS.length, hg = gl.length-glS.length, big = kr.length>LIM||gl.length>LIM;
+    const btn = (n,who) => n>0 ? `<button class="more sm" data-ecomore="${esc(e.layer)}">${who} ${n}곳 더보기</button>` : (open&&!S.ecoAll&&!q&&big&&who==='국내'?`<button class="more sm" data-ecomore="${esc(e.layer)}">접기</button>`:'');
+    return `<div class="ly"><b>${esc(e.layer)}</b><span>${esc(e.role)}</span><span style="display:block;margin-top:6px">국내 ${kr.length} · 해외 ${gl.length}</span></div>
+      <div class="kr">${krS.map(c=>`<span class="co g-${esc(c.g)}">${esc(c.n)}<small>${esc(c.m)}</small></span>`).join('')}
+        ${btn(hk,'국내')}</div>
+      <div class="gl">${glS.map(g=>`<span class="gco">${esc(g)}</span>`).join('')}${btn(hg,'해외')}</div>`;
+  }).join('');
   document.getElementById('v-eco').innerHTML = `
     <div class="flow">${E.map(e=>`<div><b>${esc(e.layer)}</b>${esc(e.role)}</div>`).join('')}</div>
-    <div class="legend"><span><i style="background:var(--good)"></i>우선 후보 (퇴사율 낮음·자금 기반)</span><span><i style="background:var(--mid)"></i>보통 (성장 중·리스크 있음)</span><span><i style="background:var(--bad)"></i>거르기 (퇴사율 40%↑ 또는 침체)</span><span><i style="background:var(--none)"></i>미조사</span></div>
-    <div class="eco"><div class="h">층</div><div class="h">국내 기업</div><div class="h">해외 기업</div>
-    ${E.map(e=>`<div class="ly"><b>${esc(e.layer)}</b><span>${esc(e.role)}</span></div>
-      <div class="kr">${e.kr.filter(c=>hit(c.n+c.m)).map(c=>`<span class="co g-${esc(c.g)}">${esc(c.n)}<small>${esc(c.m)}</small></span>`).join('')}</div>
-      <div class="gl">${e.global.filter(hit).map(g=>`<span class="gco">${esc(g)}</span>`).join('')}</div>`).join('')}</div>
-    <p class="desc" style="margin-top:10px">국내 기업 평가는 2026-12-16 조사(국민연금 퇴사율, 공시, 블라인드·잡플래닛) 기준이에요. config.json의 ecosystem 항목에서 고칠 수 있어요.</p>`;
+    <div class="legend"><span><i style="background:var(--good)"></i>우선 후보 (퇴사율 낮음·자금 기반)</span><span><i style="background:var(--mid)"></i>보통 (성장 중·리스크 있음)</span><span><i style="background:var(--bad)"></i>거르기 (퇴사율 40%↑ 또는 침체)</span><span><i style="background:var(--none)"></i>미조사</span>
+      <span style="margin-left:auto">국내 ${nkr}곳 · 해외 ${ngl}곳 <button class="more sm" id="ecoall">${S.ecoAll?'모두 접기':'모두 펼치기'}</button></span></div>
+    <div class="eco"><div class="h">층</div><div class="h">국내 기업 (우선 → 보통 → 미조사 → 거르기 순)</div><div class="h">해외 기업</div>${rows}</div>
+    <p class="desc" style="margin-top:10px">색이 있는 국내 기업 평가는 2026-12-16 조사(국민연금 퇴사율, 공시, 블라인드·잡플래닛) 기준이에요. 회색(미조사)은 사업 분야만 적어 둔 회사예요. config.json의 ecosystem 항목에서 더하고 뺄 수 있어요.</p>`;
 }
 function renderCats(){
   const cats = [['all','전체',null],...Object.entries(D.categories).map(([k,v])=>[k,v,CAT_COLOR[k]])];
@@ -297,17 +411,24 @@ function render(){
   const clr=document.getElementById('clr'); if(clr) clr.onclick=e=>{e.preventDefault();S.kw=null;render();};
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-cat],[data-kw],[data-news],[data-comm],[data-labs],#more');
+  const t=e.target.closest('[data-tab],[data-cat],[data-kw],[data-news],[data-comm],[data-labs],[data-paper],[data-journal],[data-labsmore],[data-ecomore],[data-wc],#more,#ecoall');
   if(!t) return;
   if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo({top:0});}
   else if(t.dataset.cat){S.cat=t.dataset.cat;S.kw=null;}
   else if(t.dataset.kw){S.kw = (S.kw===t.dataset.kw && t.tagName==='LI') ? null : t.dataset.kw; S.tab='home'; if(t.tagName!=='LI') window.scrollTo({top:0,behavior:'smooth'});}
   else if(t.dataset.news){S.news=t.dataset.news;}
-  else if(t.dataset.comm){S.comm=t.dataset.comm;}
+  else if(t.dataset.comm){S.comm=t.dataset.comm;S.wc=null;}
+  else if(t.dataset.paper){S.paper=t.dataset.paper;}
+  else if(t.dataset.journal){S.journal=t.dataset.journal;}
+  else if(t.dataset.labsmore){S.labsOpen[t.dataset.labsmore]=!S.labsOpen[t.dataset.labsmore];}
+  else if(t.dataset.ecomore){S.ecoOpen[t.dataset.ecomore]=!S.ecoOpen[t.dataset.ecomore];}
+  else if(t.dataset.wc){S.wc = S.wc===t.dataset.wc ? null : t.dataset.wc;}
+  else if(t.id==='ecoall'){S.ecoAll=!S.ecoAll;}
   else if(t.dataset.labs){S.labs=t.dataset.labs;}
   else if(t.id==='more'){S.showAll=!S.showAll;}
   render();
 });
+let rsz; window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(S.tab==='comm') layoutCloud(document.getElementById('cloud'),(D.wordcloud||{})[S.comm]||[]);},200);});
 document.getElementById('q').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();render();});
 document.getElementById('upd').textContent = D.generated_kst ? `업데이트 ${D.generated_kst} KST · ${D.items.length}건` : '데이터 없음: python collect.py 실행';
 const st = Object.entries(D.status||{});

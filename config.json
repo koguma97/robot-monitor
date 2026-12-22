@@ -1,917 +1,1791 @@
 {
-  "categories": {
-    "robot": "로봇",
-    "vision": "비전·SLAM",
-    "rfm": "로봇 파운데이션 모델",
-    "physical": "Physical AI",
-    "llm": "LLM·에이전트"
+ "categories": {
+  "robot": "로봇",
+  "vision": "비전·SLAM",
+  "rfm": "로봇 파운데이션 모델",
+  "physical": "Physical AI",
+  "llm": "LLM·에이전트"
+ },
+ "keywords": [
+  {
+   "kw": "Humanoid",
+   "cat": "robot",
+   "terms": [
+    "humanoid",
+    "휴머노이드",
+    "optimus",
+    "figure 03",
+    "atlas"
+   ]
   },
-  "keywords": [
-    {
-      "kw": "Humanoid",
-      "cat": "robot",
-      "terms": [
-        "humanoid",
-        "휴머노이드",
-        "optimus",
-        "figure 03",
-        "atlas"
-      ]
-    },
-    {
-      "kw": "AMR·모바일 로봇",
-      "cat": "robot",
-      "terms": [
-        "amr",
-        "autonomous mobile robot",
-        "mobile robot",
-        "자율이동로봇",
-        "물류로봇",
-        "배송로봇",
-        "서빙로봇"
-      ]
-    },
-    {
-      "kw": "4족 보행",
-      "cat": "robot",
-      "terms": [
-        "quadruped",
-        "legged robot",
-        "4족",
-        "사족보행",
-        "robot dog"
-      ]
-    },
-    {
-      "kw": "Manipulation",
-      "cat": "robot",
-      "terms": [
-        "manipulation",
-        "manipulator",
-        "grasping",
-        "dexterous",
-        "robot hand",
-        "로봇팔",
-        "로봇 핸드",
-        "협동로봇",
-        "cobot"
-      ]
-    },
-    {
-      "kw": "Actuator·부품",
-      "cat": "robot",
-      "terms": [
-        "actuator",
-        "액추에이터",
-        "감속기",
-        "harmonic drive"
-      ]
-    },
-    {
-      "kw": "자율주행",
-      "cat": "robot",
-      "terms": [
-        "autonomous driving",
-        "self-driving",
-        "robotaxi",
-        "자율주행"
-      ]
-    },
-    {
-      "kw": "Drone·UAV",
-      "cat": "robot",
-      "terms": [
-        "drone",
-        "uav",
-        "드론",
-        "swarm"
-      ]
-    },
-    {
-      "kw": "SLAM",
-      "cat": "vision",
-      "terms": [
-        "slam",
-        "슬램",
-        "localization",
-        "odometry",
-        "lio",
-        "vio",
-        "위치 추정"
-      ]
-    },
-    {
-      "kw": "3D Gaussian Splatting",
-      "cat": "vision",
-      "terms": [
-        "gaussian splatting",
-        "3dgs",
-        "가우시안 스플래팅"
-      ]
-    },
-    {
-      "kw": "NeRF·3D 복원",
-      "cat": "vision",
-      "terms": [
-        "nerf",
-        "3d reconstruction",
-        "neural rendering",
-        "3d 복원",
-        "structure from motion"
-      ]
-    },
-    {
-      "kw": "Depth·3D Perception",
-      "cat": "vision",
-      "terms": [
-        "depth estimation",
-        "point cloud",
-        "3d perception",
-        "3d detection",
-        "occupancy",
-        "lidar",
-        "라이다"
-      ]
-    },
-    {
-      "kw": "Pose Estimation",
-      "cat": "vision",
-      "terms": [
-        "pose estimation",
-        "6d pose",
-        "6dof"
-      ]
-    },
-    {
-      "kw": "Segmentation·Detection",
-      "cat": "vision",
-      "terms": [
-        "segmentation",
-        "object detection",
-        "yolo",
-        "sam 2",
-        "sam2",
-        "segment anything"
-      ]
-    },
-    {
-      "kw": "VLM",
-      "cat": "vision",
-      "terms": [
-        "vlm",
-        "vision-language model",
-        "vision language model",
-        "multimodal",
-        "멀티모달"
-      ]
-    },
-    {
-      "kw": "Video Generation",
-      "cat": "vision",
-      "terms": [
-        "video generation",
-        "video diffusion",
-        "text-to-video",
-        "영상 생성"
-      ]
-    },
-    {
-      "kw": "VLA",
-      "cat": "rfm",
-      "terms": [
-        "vla",
-        "vision-language-action",
-        "vision language action"
-      ]
-    },
-    {
-      "kw": "Robot Foundation Model",
-      "cat": "rfm",
-      "terms": [
-        "robot foundation model",
-        "foundation model for robot",
-        "로봇 파운데이션",
-        "rfm",
-        "generalist robot",
-        "gr00t",
-        "groot",
-        "gemini robotics",
-        "pi0",
-        "π0",
-        "rt-2"
-      ]
-    },
-    {
-      "kw": "World Model",
-      "cat": "rfm",
-      "terms": [
-        "world model",
-        "월드모델",
-        "월드 모델",
-        "cosmos"
-      ]
-    },
-    {
-      "kw": "Diffusion Policy",
-      "cat": "rfm",
-      "terms": [
-        "diffusion policy",
-        "flow matching policy",
-        "action chunking"
-      ]
-    },
-    {
-      "kw": "Imitation Learning",
-      "cat": "physical",
-      "terms": [
-        "imitation learning",
-        "behavior cloning",
-        "모방학습",
-        "teleoperation",
-        "원격조작",
-        "demonstration"
-      ]
-    },
-    {
-      "kw": "Reinforcement Learning",
-      "cat": "physical",
-      "terms": [
-        "reinforcement learning",
-        "강화학습",
-        "rlhf",
-        "grpo",
-        "ppo"
-      ]
-    },
-    {
-      "kw": "Sim2Real·시뮬레이션",
-      "cat": "physical",
-      "terms": [
-        "sim2real",
-        "sim-to-real",
-        "isaac sim",
-        "isaac lab",
-        "mujoco",
-        "simulation",
-        "시뮬레이션",
-        "digital twin",
-        "디지털 트윈"
-      ]
-    },
-    {
-      "kw": "Physical AI",
-      "cat": "physical",
-      "terms": [
-        "physical ai",
-        "피지컬 ai",
-        "피지컬ai",
-        "embodied ai",
-        "embodied",
-        "체화"
-      ]
-    },
-    {
-      "kw": "Robot Data",
-      "cat": "physical",
-      "terms": [
-        "robot data",
-        "로봇 데이터",
-        "dataset",
-        "데이터셋",
-        "lerobot",
-        "open x-embodiment"
-      ]
-    },
-    {
-      "kw": "Edge AI·On-device",
-      "cat": "physical",
-      "terms": [
-        "edge ai",
-        "on-device",
-        "온디바이스",
-        "jetson",
-        "tensorrt",
-        "quantization",
-        "양자화"
-      ]
-    },
-    {
-      "kw": "AI Agent",
-      "cat": "llm",
-      "terms": [
-        "agent",
-        "agentic",
-        "에이전트"
-      ]
-    },
-    {
-      "kw": "MCP",
-      "cat": "llm",
-      "terms": [
-        "mcp",
-        "model context protocol"
-      ]
-    },
-    {
-      "kw": "RAG",
-      "cat": "llm",
-      "terms": [
-        "rag",
-        "retrieval-augmented",
-        "retrieval augmented"
-      ]
-    },
-    {
-      "kw": "Reasoning",
-      "cat": "llm",
-      "terms": [
-        "reasoning",
-        "chain-of-thought",
-        "추론 모델",
-        "test-time"
-      ]
-    },
-    {
-      "kw": "Coding Agent",
-      "cat": "llm",
-      "terms": [
-        "coding agent",
-        "claude code",
-        "codex",
-        "cursor",
-        "copilot",
-        "코딩 에이전트",
-        "vibe coding"
-      ]
-    },
-    {
-      "kw": "Open-weight LLM",
-      "cat": "llm",
-      "terms": [
-        "llama",
-        "qwen",
-        "deepseek",
-        "mistral",
-        "gemma",
-        "open-weight",
-        "open weights",
-        "오픈소스 llm"
-      ]
-    },
-    {
-      "kw": "Frontier LLM",
-      "cat": "llm",
-      "terms": [
-        "gpt-5",
-        "gpt-6",
-        "claude",
-        "gemini",
-        "grok",
-        "openai",
-        "anthropic"
-      ]
-    },
-    {
-      "kw": "LLM",
-      "cat": "llm",
-      "terms": [
-        "llm",
-        "large language model",
-        "거대언어모델",
-        "언어모델",
-        "language model"
-      ]
-    },
-    {
-      "kw": "NVIDIA",
-      "cat": "physical",
-      "terms": [
-        "nvidia",
-        "엔비디아",
-        "jensen huang",
-        "젠슨 황"
-      ]
-    }
-  ],
-  "sources": {
-    "hf_daily": {
-      "enabled": true,
-      "limit": 100
-    },
-    "arxiv": [
-      {
-        "name": "arXiv cs.RO",
-        "q": "cat:cs.RO",
-        "max": 60
-      },
-      {
-        "name": "arXiv cs.CV (3D·로봇)",
-        "q": "cat:cs.CV AND (abs:SLAM OR abs:\"gaussian splatting\" OR abs:robot OR abs:\"3D reconstruction\" OR abs:\"point cloud\")",
-        "max": 40
-      }
-    ],
-    "hn_queries": [
-      "robot",
-      "humanoid",
-      "robotics",
-      "LLM",
-      "AI agent",
-      "computer vision",
-      "SLAM",
-      "physical AI",
-      "Claude",
-      "OpenAI"
-    ],
-    "reddit": [],
-    "gnews": [
-      {
-        "q": "휴머노이드",
-        "lang": "ko"
-      },
-      {
-        "q": "피지컬 AI",
-        "lang": "ko"
-      },
-      {
-        "q": "로봇 파운데이션 모델",
-        "lang": "ko"
-      },
-      {
-        "q": "자율주행 로봇 OR 물류로봇 OR AMR",
-        "lang": "ko"
-      },
-      {
-        "q": "컴퓨터 비전 AI",
-        "lang": "ko"
-      },
-      {
-        "q": "AI 에이전트",
-        "lang": "ko"
-      },
-      {
-        "q": "로봇 투자 유치",
-        "lang": "ko"
-      },
-      {
-        "q": "humanoid robot",
-        "lang": "en"
-      },
-      {
-        "q": "\"physical AI\"",
-        "lang": "en"
-      },
-      {
-        "q": "robot foundation model",
-        "lang": "en"
-      },
-      {
-        "q": "AI agents",
-        "lang": "en"
-      },
-      {
-        "q": "robotics startup funding",
-        "lang": "en"
-      }
-    ],
-    "rss": [
-      {
-        "name": "로봇신문",
-        "url": "https://www.irobotnews.com/rss/allArticle.xml",
-        "kind": "news",
-        "lang": "ko"
-      },
-      {
-        "name": "The Robot Report",
-        "url": "https://www.therobotreport.com/feed/",
-        "kind": "news",
-        "lang": "en"
-      },
-      {
-        "name": "IEEE Spectrum Robotics",
-        "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
-        "kind": "news",
-        "lang": "en"
-      },
-      {
-        "name": "GeekNews",
-        "url": "https://news.hada.io/rss/news",
-        "kind": "community",
-        "lang": "ko",
-        "filter": true
-      },
-      {
-        "name": "NVIDIA Developer Blog",
-        "url": "https://developer.nvidia.com/blog/feed",
-        "kind": "blog",
-        "lang": "en"
-      },
-      {
-        "name": "Hugging Face Blog",
-        "url": "https://huggingface.co/blog/feed.xml",
-        "kind": "blog",
-        "lang": "en"
-      },
-      {
-        "name": "Google DeepMind",
-        "url": "https://deepmind.google/blog/rss.xml",
-        "kind": "blog",
-        "lang": "en"
-      },
-      {
-        "name": "OpenAI",
-        "url": "https://openai.com/news/rss.xml",
-        "kind": "blog",
-        "lang": "en"
-      },
-      {
-        "name": "BAIR Blog",
-        "url": "https://bair.berkeley.edu/blog/feed.xml",
-        "kind": "blog",
-        "lang": "en"
-      },
-      {
-        "name": "NAVER D2",
-        "url": "https://d2.naver.com/d2.atom",
-        "kind": "blog",
-        "lang": "ko",
-        "filter": true
-      },
-      {
-        "name": "카카오 기술블로그",
-        "url": "https://tech.kakao.com/feed/",
-        "kind": "blog",
-        "lang": "ko",
-        "filter": true
-      }
-    ],
-    "reddit_note": "레딧은 2026년 현재 RSS·JSON을 로그인 페이지로 막아서 기본값은 비워 둠. 다시 열리면 서브레딧 이름을 넣으세요.",
-    "reddit_disabled": [
-      "robotics",
-      "computervision",
-      "MachineLearning",
-      "LocalLLaMA",
-      "ROS",
-      "singularity"
-    ]
+  {
+   "kw": "AMR·모바일 로봇",
+   "cat": "robot",
+   "terms": [
+    "amr",
+    "autonomous mobile robot",
+    "mobile robot",
+    "자율이동로봇",
+    "물류로봇",
+    "배송로봇",
+    "서빙로봇"
+   ]
   },
-  "labs": [
-    {
-      "name": "RaiLab",
-      "inst": "KAIST 기계공학과",
-      "country": "KR",
-      "pi": "황보제민",
-      "focus": "4족 보행·강화학습 제어 (라이온로보틱스 창업)",
-      "arxiv": "au:\"Jemin Hwangbo\"",
-      "news": "황보제민 KAIST"
-    },
-    {
-      "name": "Urban Robotics Lab",
-      "inst": "KAIST 전기및전자공학부",
-      "country": "KR",
-      "pi": "명현",
-      "focus": "SLAM·필드 로봇",
-      "arxiv": "au:\"Hyun Myung\"",
-      "news": "명현 KAIST 로봇"
-    },
-    {
-      "name": "RPM Robotics Lab",
-      "inst": "서울대 기계공학부",
-      "country": "KR",
-      "pi": "김아영",
-      "focus": "SLAM·센서 퓨전·열화상/레이더 인식",
-      "arxiv": "au:\"Ayoung Kim\"",
-      "news": "김아영 서울대 로봇"
-    },
-    {
-      "name": "DYROS",
-      "inst": "서울대 융합과학기술대학원",
-      "country": "KR",
-      "pi": "박재흥",
-      "focus": "휴머노이드·전신 제어",
-      "arxiv": "au:\"Jaeheung Park\"",
-      "news": "박재흥 서울대 휴머노이드"
-    },
-    {
-      "name": "INRoL",
-      "inst": "서울대 기계공학부",
-      "country": "KR",
-      "pi": "이동준",
-      "focus": "햅틱·드론·로봇 제어",
-      "arxiv": "au:\"Dongjun Lee\" AND cat:cs.RO",
-      "news": "이동준 서울대 로봇"
-    },
-    {
-      "name": "USRG",
-      "inst": "KAIST 전기및전자공학부",
-      "country": "KR",
-      "pi": "심현철",
-      "focus": "무인기·자율주행",
-      "arxiv": "au:\"David Hyunchul Shim\"",
-      "news": "심현철 KAIST"
-    },
-    {
-      "name": "주경돈 교수팀",
-      "inst": "UNIST 인공지능대학원",
-      "country": "KR",
-      "pi": "주경돈",
-      "focus": "3D 비전·AI SLAM",
-      "arxiv": "au:\"Kyungdon Joo\"",
-      "news": "주경돈 UNIST"
-    },
-    {
-      "name": "Robotic Systems Lab",
-      "inst": "ETH Zürich",
-      "country": "CH",
-      "pi": "Marco Hutter",
-      "focus": "4족 보행 ANYmal·필드 로봇",
-      "arxiv": "au:\"Marco Hutter\"",
-      "news": "ETH Zurich Robotic Systems Lab"
-    },
-    {
-      "name": "RAIL",
-      "inst": "UC Berkeley",
-      "country": "US",
-      "pi": "Sergey Levine",
-      "focus": "로봇 학습·강화학습 (Physical Intelligence 공동창업)",
-      "arxiv": "au:\"Sergey Levine\"",
-      "news": "Sergey Levine robot"
-    },
-    {
-      "name": "IRIS Lab",
-      "inst": "Stanford",
-      "country": "US",
-      "pi": "Chelsea Finn",
-      "focus": "로봇 학습·VLA",
-      "arxiv": "au:\"Chelsea Finn\"",
-      "news": "Chelsea Finn robot"
-    },
-    {
-      "name": "REAL Lab",
-      "inst": "Stanford",
-      "country": "US",
-      "pi": "Shuran Song",
-      "focus": "조작·데이터 수집 (UMI)",
-      "arxiv": "au:\"Shuran Song\"",
-      "news": "Shuran Song robot"
-    },
-    {
-      "name": "Robot Locomotion Group",
-      "inst": "MIT CSAIL",
-      "country": "US",
-      "pi": "Russ Tedrake",
-      "focus": "제어·조작·TRI 대규모 행동 모델",
-      "arxiv": "au:\"Russ Tedrake\"",
-      "news": "Russ Tedrake"
-    },
-    {
-      "name": "Pathak Lab",
-      "inst": "CMU Robotics Institute",
-      "country": "US",
-      "pi": "Deepak Pathak",
-      "focus": "범용 로봇 학습 (Skild AI 공동창업)",
-      "arxiv": "au:\"Deepak Pathak\"",
-      "news": "Deepak Pathak Skild"
-    },
-    {
-      "name": "GEAR Lab",
-      "inst": "NVIDIA Research",
-      "country": "US",
-      "pi": "Yuke Zhu · Linxi Fan",
-      "focus": "휴머노이드 파운데이션 모델 GR00T",
-      "arxiv": "au:\"Yuke Zhu\"",
-      "news": "NVIDIA GR00T"
-    },
-    {
-      "name": "Wang Lab",
-      "inst": "UC San Diego",
-      "country": "US",
-      "pi": "Xiaolong Wang",
-      "focus": "휴머노이드 원격조작·학습",
-      "arxiv": "au:\"Xiaolong Wang\" AND cat:cs.RO",
-      "news": "Xiaolong Wang UCSD robot"
-    },
-    {
-      "name": "Computer Vision Group",
-      "inst": "TU Munich",
-      "country": "DE",
-      "pi": "Daniel Cremers",
-      "focus": "Visual SLAM·3D 비전",
-      "arxiv": "au:\"Daniel Cremers\"",
-      "news": "Daniel Cremers TUM"
-    },
-    {
-      "name": "Robot Vision Group",
-      "inst": "Imperial College London",
-      "country": "UK",
-      "pi": "Andrew Davison",
-      "focus": "SLAM·Spatial AI",
-      "arxiv": "au:\"Andrew J. Davison\"",
-      "news": "Andrew Davison SLAM"
-    }
+  {
+   "kw": "4족 보행",
+   "cat": "robot",
+   "terms": [
+    "quadruped",
+    "legged robot",
+    "4족",
+    "사족보행",
+    "robot dog"
+   ]
+  },
+  {
+   "kw": "Manipulation",
+   "cat": "robot",
+   "terms": [
+    "manipulation",
+    "manipulator",
+    "grasping",
+    "dexterous",
+    "robot hand",
+    "로봇팔",
+    "로봇 핸드",
+    "협동로봇",
+    "cobot"
+   ]
+  },
+  {
+   "kw": "Actuator·부품",
+   "cat": "robot",
+   "terms": [
+    "actuator",
+    "액추에이터",
+    "감속기",
+    "harmonic drive"
+   ]
+  },
+  {
+   "kw": "자율주행",
+   "cat": "robot",
+   "terms": [
+    "autonomous driving",
+    "self-driving",
+    "robotaxi",
+    "자율주행"
+   ]
+  },
+  {
+   "kw": "Drone·UAV",
+   "cat": "robot",
+   "terms": [
+    "drone",
+    "uav",
+    "드론",
+    "swarm"
+   ]
+  },
+  {
+   "kw": "SLAM",
+   "cat": "vision",
+   "terms": [
+    "slam",
+    "슬램",
+    "localization",
+    "odometry",
+    "lio",
+    "vio",
+    "위치 추정"
+   ]
+  },
+  {
+   "kw": "3D Gaussian Splatting",
+   "cat": "vision",
+   "terms": [
+    "gaussian splatting",
+    "3dgs",
+    "가우시안 스플래팅"
+   ]
+  },
+  {
+   "kw": "NeRF·3D 복원",
+   "cat": "vision",
+   "terms": [
+    "nerf",
+    "3d reconstruction",
+    "neural rendering",
+    "3d 복원",
+    "structure from motion"
+   ]
+  },
+  {
+   "kw": "Depth·3D Perception",
+   "cat": "vision",
+   "terms": [
+    "depth estimation",
+    "point cloud",
+    "3d perception",
+    "3d detection",
+    "occupancy",
+    "lidar",
+    "라이다"
+   ]
+  },
+  {
+   "kw": "Pose Estimation",
+   "cat": "vision",
+   "terms": [
+    "pose estimation",
+    "6d pose",
+    "6dof"
+   ]
+  },
+  {
+   "kw": "Segmentation·Detection",
+   "cat": "vision",
+   "terms": [
+    "segmentation",
+    "object detection",
+    "yolo",
+    "sam 2",
+    "sam2",
+    "segment anything"
+   ]
+  },
+  {
+   "kw": "VLM",
+   "cat": "vision",
+   "terms": [
+    "vlm",
+    "vision-language model",
+    "vision language model",
+    "multimodal",
+    "멀티모달"
+   ]
+  },
+  {
+   "kw": "Video Generation",
+   "cat": "vision",
+   "terms": [
+    "video generation",
+    "video diffusion",
+    "text-to-video",
+    "영상 생성"
+   ]
+  },
+  {
+   "kw": "VLA",
+   "cat": "rfm",
+   "terms": [
+    "vla",
+    "vision-language-action",
+    "vision language action"
+   ]
+  },
+  {
+   "kw": "Robot Foundation Model",
+   "cat": "rfm",
+   "terms": [
+    "robot foundation model",
+    "foundation model for robot",
+    "로봇 파운데이션",
+    "rfm",
+    "generalist robot",
+    "gr00t",
+    "groot",
+    "gemini robotics",
+    "pi0",
+    "π0",
+    "rt-2"
+   ]
+  },
+  {
+   "kw": "World Model",
+   "cat": "rfm",
+   "terms": [
+    "world model",
+    "월드모델",
+    "월드 모델",
+    "cosmos"
+   ]
+  },
+  {
+   "kw": "Diffusion Policy",
+   "cat": "rfm",
+   "terms": [
+    "diffusion policy",
+    "flow matching policy",
+    "action chunking"
+   ]
+  },
+  {
+   "kw": "Imitation Learning",
+   "cat": "physical",
+   "terms": [
+    "imitation learning",
+    "behavior cloning",
+    "모방학습",
+    "teleoperation",
+    "원격조작",
+    "demonstration"
+   ]
+  },
+  {
+   "kw": "Reinforcement Learning",
+   "cat": "physical",
+   "terms": [
+    "reinforcement learning",
+    "강화학습",
+    "rlhf",
+    "grpo",
+    "ppo"
+   ]
+  },
+  {
+   "kw": "Sim2Real·시뮬레이션",
+   "cat": "physical",
+   "terms": [
+    "sim2real",
+    "sim-to-real",
+    "isaac sim",
+    "isaac lab",
+    "mujoco",
+    "simulation",
+    "시뮬레이션",
+    "digital twin",
+    "디지털 트윈"
+   ]
+  },
+  {
+   "kw": "Physical AI",
+   "cat": "physical",
+   "terms": [
+    "physical ai",
+    "피지컬 ai",
+    "피지컬ai",
+    "embodied ai",
+    "embodied",
+    "체화"
+   ]
+  },
+  {
+   "kw": "Robot Data",
+   "cat": "physical",
+   "terms": [
+    "robot data",
+    "로봇 데이터",
+    "dataset",
+    "데이터셋",
+    "lerobot",
+    "open x-embodiment"
+   ]
+  },
+  {
+   "kw": "Edge AI·On-device",
+   "cat": "physical",
+   "terms": [
+    "edge ai",
+    "on-device",
+    "온디바이스",
+    "jetson",
+    "tensorrt",
+    "quantization",
+    "양자화"
+   ]
+  },
+  {
+   "kw": "AI Agent",
+   "cat": "llm",
+   "terms": [
+    "agent",
+    "agentic",
+    "에이전트"
+   ]
+  },
+  {
+   "kw": "MCP",
+   "cat": "llm",
+   "terms": [
+    "mcp",
+    "model context protocol"
+   ]
+  },
+  {
+   "kw": "RAG",
+   "cat": "llm",
+   "terms": [
+    "rag",
+    "retrieval-augmented",
+    "retrieval augmented"
+   ]
+  },
+  {
+   "kw": "Reasoning",
+   "cat": "llm",
+   "terms": [
+    "reasoning",
+    "chain-of-thought",
+    "추론 모델",
+    "test-time"
+   ]
+  },
+  {
+   "kw": "Coding Agent",
+   "cat": "llm",
+   "terms": [
+    "coding agent",
+    "claude code",
+    "codex",
+    "cursor",
+    "copilot",
+    "코딩 에이전트",
+    "vibe coding"
+   ]
+  },
+  {
+   "kw": "Open-weight LLM",
+   "cat": "llm",
+   "terms": [
+    "llama",
+    "qwen",
+    "deepseek",
+    "mistral",
+    "gemma",
+    "open-weight",
+    "open weights",
+    "오픈소스 llm"
+   ]
+  },
+  {
+   "kw": "Frontier LLM",
+   "cat": "llm",
+   "terms": [
+    "gpt-5",
+    "gpt-6",
+    "claude",
+    "gemini",
+    "grok",
+    "openai",
+    "anthropic"
+   ]
+  },
+  {
+   "kw": "LLM",
+   "cat": "llm",
+   "terms": [
+    "llm",
+    "large language model",
+    "거대언어모델",
+    "언어모델",
+    "language model"
+   ]
+  },
+  {
+   "kw": "NVIDIA",
+   "cat": "physical",
+   "terms": [
+    "nvidia",
+    "엔비디아",
+    "jensen huang",
+    "젠슨 황"
+   ]
+  }
+ ],
+ "sources": {
+  "hf_daily": {
+   "enabled": true,
+   "limit": 100
+  },
+  "arxiv": [
+   {
+    "name": "arXiv cs.RO",
+    "q": "cat:cs.RO",
+    "max": 60
+   },
+   {
+    "name": "arXiv cs.CV (3D·로봇)",
+    "q": "cat:cs.CV AND (abs:SLAM OR abs:\"gaussian splatting\" OR abs:robot OR abs:\"3D reconstruction\" OR abs:\"point cloud\")",
+    "max": 40
+   }
   ],
-  "ecosystem": [
+  "hn_queries": [
+   "robot",
+   "humanoid",
+   "robotics",
+   "LLM",
+   "AI agent",
+   "computer vision",
+   "SLAM",
+   "physical AI",
+   "Claude",
+   "OpenAI"
+  ],
+  "reddit": [],
+  "gnews": [
+   {
+    "q": "휴머노이드",
+    "lang": "ko"
+   },
+   {
+    "q": "피지컬 AI",
+    "lang": "ko"
+   },
+   {
+    "q": "로봇 파운데이션 모델",
+    "lang": "ko"
+   },
+   {
+    "q": "자율주행 로봇 OR 물류로봇 OR AMR",
+    "lang": "ko"
+   },
+   {
+    "q": "컴퓨터 비전 AI",
+    "lang": "ko"
+   },
+   {
+    "q": "AI 에이전트",
+    "lang": "ko"
+   },
+   {
+    "q": "로봇 투자 유치",
+    "lang": "ko"
+   },
+   {
+    "q": "humanoid robot",
+    "lang": "en"
+   },
+   {
+    "q": "\"physical AI\"",
+    "lang": "en"
+   },
+   {
+    "q": "robot foundation model",
+    "lang": "en"
+   },
+   {
+    "q": "AI agents",
+    "lang": "en"
+   },
+   {
+    "q": "robotics startup funding",
+    "lang": "en"
+   }
+  ],
+  "rss": [
+   {
+    "name": "로봇신문",
+    "url": "https://www.irobotnews.com/rss/allArticle.xml",
+    "kind": "news",
+    "lang": "ko"
+   },
+   {
+    "name": "The Robot Report",
+    "url": "https://www.therobotreport.com/feed/",
+    "kind": "news",
+    "lang": "en"
+   },
+   {
+    "name": "IEEE Spectrum Robotics",
+    "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+    "kind": "news",
+    "lang": "en"
+   },
+   {
+    "name": "GeekNews",
+    "url": "https://news.hada.io/rss/news",
+    "kind": "community",
+    "lang": "ko",
+    "filter": true
+   },
+   {
+    "name": "NVIDIA Developer Blog",
+    "url": "https://developer.nvidia.com/blog/feed",
+    "kind": "blog",
+    "lang": "en"
+   },
+   {
+    "name": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "kind": "blog",
+    "lang": "en"
+   },
+   {
+    "name": "Google DeepMind",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "kind": "blog",
+    "lang": "en"
+   },
+   {
+    "name": "OpenAI",
+    "url": "https://openai.com/news/rss.xml",
+    "kind": "blog",
+    "lang": "en"
+   },
+   {
+    "name": "BAIR Blog",
+    "url": "https://bair.berkeley.edu/blog/feed.xml",
+    "kind": "blog",
+    "lang": "en"
+   },
+   {
+    "name": "NAVER D2",
+    "url": "https://d2.naver.com/d2.atom",
+    "kind": "blog",
+    "lang": "ko",
+    "filter": true
+   },
+   {
+    "name": "카카오 기술블로그",
+    "url": "https://tech.kakao.com/feed/",
+    "kind": "blog",
+    "lang": "ko",
+    "filter": true
+   },
+   {
+    "name": "Science Robotics",
+    "url": "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "Nature Machine Intelligence",
+    "url": "https://www.nature.com/natmachintell.rss",
+    "kind": "paper",
+    "lang": "en",
+    "filter": true,
+    "journal": true
+   },
+   {
+    "name": "IEEE T-RO",
+    "url": "https://ieeexplore.ieee.org/rss/TOC8860.XML",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "IEEE RA-L",
+    "url": "https://ieeexplore.ieee.org/rss/TOC7083369.XML",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "IEEE TPAMI",
+    "url": "https://ieeexplore.ieee.org/rss/TOC34.XML",
+    "kind": "paper",
+    "lang": "en",
+    "filter": true,
+    "journal": true
+   },
+   {
+    "name": "Robotics and Autonomous Systems",
+    "url": "https://rss.sciencedirect.com/publication/science/09218890",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "Autonomous Robots",
+    "url": "https://link.springer.com/search.rss?facet-journal-id=10514&channel-name=Autonomous%20Robots",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "Frontiers in Robotics and AI",
+    "url": "https://www.frontiersin.org/journals/robotics-and-ai/rss",
+    "kind": "paper",
+    "lang": "en",
+    "filter": false,
+    "journal": true
+   },
+   {
+    "name": "ROS Discourse",
+    "url": "https://discourse.ros.org/latest.rss",
+    "kind": "community",
+    "lang": "en"
+   },
+   {
+    "name": "Hackaday (로봇)",
+    "url": "https://hackaday.com/category/robots-hacks/feed/",
+    "kind": "community",
+    "lang": "en"
+   },
+   {
+    "name": "Robohub",
+    "url": "https://robohub.org/feed/",
+    "kind": "blog",
+    "lang": "en"
+   }
+  ],
+  "reddit_note": "레딧은 2026년 현재 RSS·JSON을 로그인 페이지로 막아서 기본값은 비워 둠. 다시 열리면 서브레딧 이름을 넣으세요.",
+  "reddit_disabled": [
+   "robotics",
+   "computervision",
+   "MachineLearning",
+   "LocalLLaMA",
+   "ROS",
+   "singularity"
+  ],
+  "openalex": {
+   "enabled": true,
+   "days": 90,
+   "per_page": 40,
+   "query": "robot|robotic|robotics|humanoid|SLAM|vision-language-action|embodied|legged|manipulation policy"
+  }
+ },
+ "labs": [
+  {
+   "name": "RaiLab",
+   "inst": "KAIST 기계공학과",
+   "country": "KR",
+   "pi": "황보제민",
+   "focus": "4족 보행·강화학습 제어 (라이온로보틱스 창업)",
+   "arxiv": "au:\"Jemin Hwangbo\"",
+   "news": "황보제민 KAIST",
+   "news_keys": [
+    "라이온로보틱스"
+   ]
+  },
+  {
+   "name": "Urban Robotics Lab",
+   "inst": "KAIST 전기및전자공학부",
+   "country": "KR",
+   "pi": "명현",
+   "focus": "SLAM·필드 로봇",
+   "arxiv": "au:\"Hyun Myung\"",
+   "news": "명현 KAIST 로봇"
+  },
+  {
+   "name": "RPM Robotics Lab",
+   "inst": "서울대 기계공학부",
+   "country": "KR",
+   "pi": "김아영",
+   "focus": "SLAM·센서 퓨전·열화상/레이더 인식",
+   "arxiv": "au:\"Ayoung Kim\"",
+   "news": "김아영 서울대 로봇"
+  },
+  {
+   "name": "DYROS",
+   "inst": "서울대 융합과학기술대학원",
+   "country": "KR",
+   "pi": "박재흥",
+   "focus": "휴머노이드·전신 제어",
+   "arxiv": "au:\"Jaeheung Park\" AND cat:cs.RO",
+   "news": "박재흥 서울대 휴머노이드"
+  },
+  {
+   "name": "INRoL",
+   "inst": "서울대 기계공학부",
+   "country": "KR",
+   "pi": "이동준",
+   "focus": "햅틱·드론·로봇 제어",
+   "arxiv": "au:\"Dongjun Lee\" AND cat:cs.RO",
+   "news": "이동준 서울대 로봇"
+  },
+  {
+   "name": "USRG",
+   "inst": "KAIST 전기및전자공학부",
+   "country": "KR",
+   "pi": "심현철",
+   "focus": "무인기·자율주행",
+   "arxiv": "au:\"David Hyunchul Shim\"",
+   "news": "심현철 KAIST"
+  },
+  {
+   "name": "주경돈 교수팀",
+   "inst": "UNIST 인공지능대학원",
+   "country": "KR",
+   "pi": "주경돈",
+   "focus": "3D 비전·AI SLAM",
+   "arxiv": "au:\"Kyungdon Joo\"",
+   "news": "주경돈 UNIST"
+  },
+  {
+   "name": "Robotic Systems Lab",
+   "inst": "ETH Zürich",
+   "country": "CH",
+   "pi": "Marco Hutter",
+   "focus": "4족 보행 ANYmal·필드 로봇",
+   "arxiv": "au:\"Marco Hutter\"",
+   "news": "ETH Zurich Robotic Systems Lab",
+   "news_keys": [
+    "ANYmal",
+    "ANYbotics"
+   ]
+  },
+  {
+   "name": "RAIL",
+   "inst": "UC Berkeley",
+   "country": "US",
+   "pi": "Sergey Levine",
+   "focus": "로봇 학습·강화학습 (Physical Intelligence 공동창업)",
+   "arxiv": "au:\"Sergey Levine\"",
+   "news": "Sergey Levine robot"
+  },
+  {
+   "name": "IRIS Lab",
+   "inst": "Stanford",
+   "country": "US",
+   "pi": "Chelsea Finn",
+   "focus": "로봇 학습·VLA",
+   "arxiv": "au:\"Chelsea Finn\"",
+   "news": "Chelsea Finn robot"
+  },
+  {
+   "name": "REAL Lab",
+   "inst": "Stanford",
+   "country": "US",
+   "pi": "Shuran Song",
+   "focus": "조작·데이터 수집 (UMI)",
+   "arxiv": "au:\"Shuran Song\"",
+   "news": "Shuran Song robot"
+  },
+  {
+   "name": "Robot Locomotion Group",
+   "inst": "MIT CSAIL",
+   "country": "US",
+   "pi": "Russ Tedrake",
+   "focus": "제어·조작·TRI 대규모 행동 모델",
+   "arxiv": "au:\"Russ Tedrake\"",
+   "news": "Russ Tedrake"
+  },
+  {
+   "name": "Pathak Lab",
+   "inst": "CMU Robotics Institute",
+   "country": "US",
+   "pi": "Deepak Pathak",
+   "focus": "범용 로봇 학습 (Skild AI 공동창업)",
+   "arxiv": "au:\"Deepak Pathak\"",
+   "news": "Deepak Pathak Skild",
+   "news_keys": [
+    "Skild"
+   ]
+  },
+  {
+   "name": "GEAR Lab",
+   "inst": "NVIDIA Research",
+   "country": "US",
+   "pi": "Yuke Zhu · Linxi Fan",
+   "focus": "휴머노이드 파운데이션 모델 GR00T",
+   "arxiv": "au:\"Yuke Zhu\"",
+   "news": "NVIDIA GR00T",
+   "news_keys": [
+    "GR00T"
+   ]
+  },
+  {
+   "name": "Wang Lab",
+   "inst": "UC San Diego",
+   "country": "US",
+   "pi": "Xiaolong Wang",
+   "focus": "휴머노이드 원격조작·학습",
+   "arxiv": "au:\"Xiaolong Wang\" AND cat:cs.RO",
+   "news": "Xiaolong Wang UCSD robot"
+  },
+  {
+   "name": "Computer Vision Group",
+   "inst": "TU Munich",
+   "country": "DE",
+   "pi": "Daniel Cremers",
+   "focus": "Visual SLAM·3D 비전",
+   "arxiv": "au:\"Daniel Cremers\"",
+   "news": "Daniel Cremers TUM"
+  },
+  {
+   "name": "Robot Vision Group",
+   "inst": "Imperial College London",
+   "country": "UK",
+   "pi": "Andrew Davison",
+   "focus": "SLAM·Spatial AI",
+   "arxiv": "au:\"Andrew J. Davison\"",
+   "news": "Andrew Davison SLAM"
+  },
+  {
+   "name": "DRCD Lab",
+   "inst": "KAIST 기계공학과",
+   "country": "KR",
+   "pi": "박해원",
+   "focus": "4족·휴머노이드 동역학 제어",
+   "arxiv": "au:\"Hae-Won Park\"",
+   "news": "박해원 KAIST 로봇"
+  },
+  {
+   "name": "Visual Intelligence Lab",
+   "inst": "KAIST 기계공학과",
+   "country": "KR",
+   "pi": "윤국진",
+   "focus": "3D 비전·이벤트 카메라·자율주행 인식",
+   "arxiv": "au:\"Kuk-Jin Yoon\"",
+   "news": "윤국진 KAIST"
+  },
+  {
+   "name": "RIRO Lab",
+   "inst": "KAIST 전산학부",
+   "country": "KR",
+   "pi": "박대형",
+   "focus": "자연어 기반 로봇 조작·작업 계획",
+   "arxiv": "au:\"Daehyung Park\"",
+   "news": "박대형 KAIST 로봇"
+  },
+  {
+   "name": "Visual AI Group",
+   "inst": "KAIST 전산학부",
+   "country": "KR",
+   "pi": "성민혁",
+   "focus": "3D 생성·기하 딥러닝",
+   "arxiv": "au:\"Minhyuk Sung\"",
+   "news": "성민혁 KAIST"
+  },
+  {
+   "name": "Biorobotics Lab",
+   "inst": "서울대 기계공학부",
+   "country": "KR",
+   "pi": "조규진",
+   "focus": "소프트 로봇·웨어러블",
+   "arxiv": "au:\"Kyu-Jin Cho\"",
+   "news": "조규진 서울대 로봇"
+  },
+  {
+   "name": "LARR",
+   "inst": "서울대 항공우주공학과",
+   "country": "KR",
+   "pi": "김현진",
+   "focus": "드론·자율 로봇 제어",
+   "arxiv": "au:\"H. Jin Kim\"",
+   "news": "김현진 서울대 드론"
+  },
+  {
+   "name": "RLLAB",
+   "inst": "서울대 전기정보공학부",
+   "country": "KR",
+   "pi": "오성회",
+   "focus": "로봇 학습·강화학습",
+   "arxiv": "au:\"Songhwai Oh\"",
+   "news": "오성회 서울대 로봇"
+  },
+  {
+   "name": "Robotics Lab",
+   "inst": "서울대 기계공학부",
+   "country": "KR",
+   "pi": "박종우",
+   "focus": "로봇 기하학·매니퓰레이션",
+   "arxiv": "au:\"Frank C. Park\"",
+   "news": "박종우 서울대 로봇"
+  },
+  {
+   "name": "Computer Vision Lab",
+   "inst": "POSTECH 인공지능대학원",
+   "country": "KR",
+   "pi": "조민수",
+   "focus": "비전·대응점 학습",
+   "arxiv": "au:\"Minsu Cho\" AND cat:cs.CV",
+   "news": "조민수 POSTECH"
+  },
+  {
+   "name": "BiRC",
+   "inst": "UNIST 기계공학과",
+   "country": "KR",
+   "pi": "배준범",
+   "focus": "로봇 핸드·웨어러블 로봇",
+   "arxiv": "au:\"Joonbum Bae\"",
+   "news": "배준범 UNIST 로봇"
+  },
+  {
+   "name": "이규빈 교수팀",
+   "inst": "GIST AI대학원",
+   "country": "KR",
+   "pi": "이규빈",
+   "focus": "로봇 비전·조작",
+   "arxiv": "au:\"Kyoobin Lee\"",
+   "news": "이규빈 GIST 로봇"
+  },
+  {
+   "name": "Robot Learning Lab",
+   "inst": "UC Berkeley",
+   "country": "US",
+   "pi": "Pieter Abbeel",
+   "focus": "로봇 학습·강화학습 (Covariant 공동창업)",
+   "arxiv": "au:\"Pieter Abbeel\"",
+   "news": "Pieter Abbeel robot"
+  },
+  {
+   "name": "Malik Group",
+   "inst": "UC Berkeley",
+   "country": "US",
+   "pi": "Jitendra Malik",
+   "focus": "비전·보행/휴머노이드 학습",
+   "arxiv": "au:\"Jitendra Malik\"",
+   "news": "Jitendra Malik robot"
+  },
+  {
+   "name": "AUTOLAB",
+   "inst": "UC Berkeley",
+   "country": "US",
+   "pi": "Ken Goldberg",
+   "focus": "그래스핑·수술 로봇",
+   "arxiv": "au:\"Ken Goldberg\"",
+   "news": "Ken Goldberg robot"
+  },
+  {
+   "name": "Stanford Vision and Learning Lab",
+   "inst": "Stanford",
+   "country": "US",
+   "pi": "Fei-Fei Li · Jiajun Wu",
+   "focus": "공간 지능·로봇 벤치마크 (BEHAVIOR)",
+   "arxiv": "au:\"Jiajun Wu\"",
+   "news": "Fei-Fei Li spatial intelligence"
+  },
+  {
+   "name": "ILIAD",
+   "inst": "Stanford",
+   "country": "US",
+   "pi": "Dorsa Sadigh",
+   "focus": "인간-로봇 상호작용·VLA",
+   "arxiv": "au:\"Dorsa Sadigh\"",
+   "news": "Dorsa Sadigh robot"
+  },
+  {
+   "name": "Improbable AI Lab",
+   "inst": "MIT CSAIL",
+   "country": "US",
+   "pi": "Pulkit Agrawal",
+   "focus": "강화학습·조작·보행",
+   "arxiv": "au:\"Pulkit Agrawal\"",
+   "news": "Pulkit Agrawal robot"
+  },
+  {
+   "name": "SPARK Lab",
+   "inst": "MIT",
+   "country": "US",
+   "pi": "Luca Carlone",
+   "focus": "SLAM·3D 장면 그래프 (Kimera)",
+   "arxiv": "au:\"Luca Carlone\"",
+   "news": "Luca Carlone MIT SLAM"
+  },
+  {
+   "name": "Distributed Robotics Lab",
+   "inst": "MIT CSAIL",
+   "country": "US",
+   "pi": "Daniela Rus",
+   "focus": "소프트 로봇·자율주행",
+   "arxiv": "au:\"Daniela Rus\"",
+   "news": "Daniela Rus robot"
+  },
+  {
+   "name": "AirLab",
+   "inst": "CMU Robotics Institute",
+   "country": "US",
+   "pi": "Sebastian Scherer",
+   "focus": "드론·LiDAR/Visual SLAM",
+   "arxiv": "au:\"Sebastian Scherer\"",
+   "news": "Sebastian Scherer robot"
+  },
+  {
+   "name": "Robot Perception Lab",
+   "inst": "CMU Robotics Institute",
+   "country": "US",
+   "pi": "Michael Kaess",
+   "focus": "SLAM·팩터 그래프 (iSAM)",
+   "arxiv": "au:\"Michael Kaess\"",
+   "news": "Michael Kaess robot"
+  },
+  {
+   "name": "RSE Lab",
+   "inst": "University of Washington",
+   "country": "US",
+   "pi": "Dieter Fox",
+   "focus": "로봇 인식·조작 (NVIDIA 로보틱스 연구)",
+   "arxiv": "au:\"Dieter Fox\"",
+   "news": "Dieter Fox robot"
+  },
+  {
+   "name": "Kumar Lab",
+   "inst": "UPenn GRASP",
+   "country": "US",
+   "pi": "Vijay Kumar",
+   "focus": "군집 드론·항공 로봇",
+   "arxiv": "au:\"Vijay Kumar\" AND cat:cs.RO",
+   "news": "Vijay Kumar robot"
+  },
+  {
+   "name": "Daniilidis Group",
+   "inst": "UPenn GRASP",
+   "country": "US",
+   "pi": "Kostas Daniilidis",
+   "focus": "3D 비전·이벤트 카메라",
+   "arxiv": "au:\"Kostas Daniilidis\"",
+   "news": "Kostas Daniilidis robot"
+  },
+  {
+   "name": "Existential Robotics Lab",
+   "inst": "UC San Diego",
+   "country": "US",
+   "pi": "Nikolay Atanasov",
+   "focus": "SLAM·능동 탐사",
+   "arxiv": "au:\"Nikolay Atanasov\"",
+   "news": "Nikolay Atanasov robot"
+  },
+  {
+   "name": "TEA Lab",
+   "inst": "칭화대 IIIS",
+   "country": "CN",
+   "pi": "Huazhe Xu (许华哲)",
+   "focus": "시각-촉각 조작·강화학습",
+   "arxiv": "au:\"Huazhe Xu\"",
+   "news": "Huazhe Xu (许华哲) robot"
+  },
+  {
+   "name": "Li Yi 교수팀",
+   "inst": "칭화대 IIIS",
+   "country": "CN",
+   "pi": "Li Yi (弋力)",
+   "focus": "3D 비전·휴머노이드 상호작용",
+   "arxiv": "au:\"Li Yi\" AND (cat:cs.RO OR cat:cs.CV)",
+   "news": "Li Yi (弋力) robot"
+  },
+  {
+   "name": "Jianyu Chen 교수팀",
+   "inst": "칭화대 IIIS",
+   "country": "CN",
+   "pi": "Jianyu Chen (陈建宇)",
+   "focus": "휴머노이드 (로봇에라 창업)",
+   "arxiv": "au:\"Jianyu Chen\" AND cat:cs.RO",
+   "news": "Robotera humanoid",
+   "news_keys": [
+    "Robotera",
+    "로봇에라"
+   ]
+  },
+  {
+   "name": "Yang Gao 교수팀",
+   "inst": "칭화대 IIIS",
+   "country": "CN",
+   "pi": "Yang Gao (高阳)",
+   "focus": "로봇 학습·VLA",
+   "arxiv": "au:\"Yang Gao\" AND cat:cs.RO",
+   "news": "Yang Gao (高阳) robot"
+  },
+  {
+   "name": "EPIC Lab",
+   "inst": "베이징대",
+   "country": "CN",
+   "pi": "He Wang (王鹤)",
+   "focus": "구현 AI·조작 (갤봇 창업)",
+   "arxiv": "au:\"He Wang\" AND cat:cs.RO",
+   "news": "Galbot robot",
+   "news_keys": [
+    "Galbot",
+    "갤봇"
+   ]
+  },
+  {
+   "name": "Hyperplane Lab",
+   "inst": "베이징대",
+   "country": "CN",
+   "pi": "Hao Dong (董豪)",
+   "focus": "로봇 조작·어포던스",
+   "arxiv": "au:\"Hao Dong\" AND cat:cs.RO",
+   "news": "Hao Dong (董豪) robot"
+  },
+  {
+   "name": "MVIG",
+   "inst": "상하이교통대",
+   "country": "CN",
+   "pi": "Cewu Lu (卢策吾)",
+   "focus": "그래스핑 (GraspNet)·구현 AI",
+   "arxiv": "au:\"Cewu Lu\"",
+   "news": "Cewu Lu (卢策吾) robot"
+  },
+  {
+   "name": "FAST Lab",
+   "inst": "저장대",
+   "country": "CN",
+   "pi": "Fei Gao (高飞)",
+   "focus": "자율 드론·궤적 계획",
+   "arxiv": "au:\"Fei Gao\" AND cat:cs.RO",
+   "news": "Fei Gao (高飞) robot"
+  },
+  {
+   "name": "APRIL Lab",
+   "inst": "저장대",
+   "country": "CN",
+   "pi": "Rong Xiong (熊蓉)",
+   "focus": "로봇 인식·SLAM·조작",
+   "arxiv": "au:\"Rong Xiong\"",
+   "news": "Rong Xiong (熊蓉) robot"
+  },
+  {
+   "name": "ZJU3DV",
+   "inst": "저장대 CAD&CG",
+   "country": "CN",
+   "pi": "Xiaowei Zhou (周晓巍)",
+   "focus": "SLAM·3D 복원",
+   "arxiv": "au:\"Xiaowei Zhou\" AND (cat:cs.CV OR cat:cs.RO)",
+   "news": "Xiaowei Zhou (周晓巍) robot"
+  },
+  {
+   "name": "Aerial Robotics Group",
+   "inst": "홍콩과기대 (HKUST)",
+   "country": "HK",
+   "pi": "Shaojie Shen (沈劭劼)",
+   "focus": "항공 로봇·VINS-Mono",
+   "arxiv": "au:\"Shaojie Shen\"",
+   "news": "Shaojie Shen (沈劭劼) robot"
+  },
+  {
+   "name": "MaRS Lab",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Fu Zhang (张富)",
+   "focus": "LiDAR SLAM (FAST-LIO)·드론",
+   "arxiv": "au:\"Fu Zhang\" AND cat:cs.RO",
+   "news": "FAST-LIO MaRS lab"
+  },
+  {
+   "name": "Applied AI Lab (A2I)",
+   "inst": "Oxford",
+   "country": "UK",
+   "pi": "Ingmar Posner",
+   "focus": "로봇 학습·생성 모델",
+   "arxiv": "au:\"Ingmar Posner\"",
+   "news": "Ingmar Posner robot"
+  },
+  {
+   "name": "Dynamic Robot Systems",
+   "inst": "Oxford",
+   "country": "UK",
+   "pi": "Maurice Fallon",
+   "focus": "4족 로봇 SLAM·필드 로봇",
+   "arxiv": "au:\"Maurice Fallon\"",
+   "news": "Maurice Fallon robot"
+  },
+  {
+   "name": "Robot Learning Lab",
+   "inst": "Imperial College London",
+   "country": "UK",
+   "pi": "Edward Johns",
+   "focus": "모방 학습·조작",
+   "arxiv": "au:\"Edward Johns\"",
+   "news": "Edward Johns robot"
+  },
+  {
+   "name": "SLMC",
+   "inst": "University of Edinburgh",
+   "country": "UK",
+   "pi": "Sethu Vijayakumar",
+   "focus": "운동 제어·휴머노이드",
+   "arxiv": "au:\"Sethu Vijayakumar\"",
+   "news": "Sethu Vijayakumar robot"
+  },
+  {
+   "name": "Zhibin Li 교수팀",
+   "inst": "UCL",
+   "country": "UK",
+   "pi": "Zhibin (Alex) Li",
+   "focus": "휴머노이드·보행 학습",
+   "arxiv": "au:\"Zhibin Li\" AND cat:cs.RO",
+   "news": "Zhibin (Alex) Li robot"
+  },
+  {
+   "name": "Prorok Lab",
+   "inst": "University of Cambridge",
+   "country": "UK",
+   "pi": "Amanda Prorok",
+   "focus": "멀티로봇·그래프 신경망",
+   "arxiv": "au:\"Amanda Prorok\"",
+   "news": "Amanda Prorok robot"
+  },
+  {
+   "name": "Robotics and Perception Group",
+   "inst": "University of Zurich",
+   "country": "CH",
+   "pi": "Davide Scaramuzza",
+   "focus": "드론·이벤트 카메라·VIO",
+   "arxiv": "au:\"Davide Scaramuzza\"",
+   "news": "Davide Scaramuzza robot"
+  },
+  {
+   "name": "Autonomous Systems Lab",
+   "inst": "ETH Zürich",
+   "country": "CH",
+   "pi": "Roland Siegwart",
+   "focus": "자율 로봇·SLAM",
+   "arxiv": "au:\"Roland Siegwart\"",
+   "news": "Roland Siegwart robot"
+  },
+  {
+   "name": "LASA",
+   "inst": "EPFL",
+   "country": "CH",
+   "pi": "Aude Billard",
+   "focus": "조작·모방 학습",
+   "arxiv": "au:\"Aude Billard\"",
+   "news": "Aude Billard robot"
+  },
+  {
+   "name": "Smart Robotics Lab",
+   "inst": "TU Munich",
+   "country": "DE",
+   "pi": "Stefan Leutenegger",
+   "focus": "Visual-Inertial SLAM·공간 AI",
+   "arxiv": "au:\"Stefan Leutenegger\"",
+   "news": "Stefan Leutenegger robot"
+  },
+  {
+   "name": "Learning Systems and Robotics Lab",
+   "inst": "TU Munich",
+   "country": "DE",
+   "pi": "Angela Schoellig",
+   "focus": "학습 기반 제어·드론",
+   "arxiv": "au:\"Angela P. Schoellig\"",
+   "news": "Angela Schoellig robot"
+  },
+  {
+   "name": "Photogrammetry & Robotics Lab",
+   "inst": "University of Bonn",
+   "country": "DE",
+   "pi": "Cyrill Stachniss",
+   "focus": "LiDAR SLAM·농업 로봇",
+   "arxiv": "au:\"Cyrill Stachniss\"",
+   "news": "Cyrill Stachniss robot"
+  },
+  {
+   "name": "Intelligent Autonomous Systems",
+   "inst": "TU Darmstadt",
+   "country": "DE",
+   "pi": "Jan Peters",
+   "focus": "로봇 학습·강화학습",
+   "arxiv": "au:\"Jan Peters\" AND cat:cs.RO",
+   "news": "Jan Peters robot"
+  },
+  {
+   "name": "Robot Learning Lab",
+   "inst": "University of Freiburg",
+   "country": "DE",
+   "pi": "Abhinav Valada",
+   "focus": "로봇 인식·장면 이해",
+   "arxiv": "au:\"Abhinav Valada\"",
+   "news": "Abhinav Valada robot"
+  },
+  {
+   "name": "WILLOW",
+   "inst": "Inria Paris",
+   "country": "FR",
+   "pi": "Cordelia Schmid",
+   "focus": "비디오 이해·로봇 학습",
+   "arxiv": "au:\"Cordelia Schmid\"",
+   "news": "Cordelia Schmid robot"
+  },
+  {
+   "name": "Robotics, Perception and Learning",
+   "inst": "KTH",
+   "country": "SE",
+   "pi": "Danica Kragic",
+   "focus": "그래스핑·조작",
+   "arxiv": "au:\"Danica Kragic\"",
+   "news": "Danica Kragic robot"
+  },
+  {
+   "name": "AMI Lab",
+   "inst": "IIT Genova",
+   "country": "IT",
+   "pi": "Daniele Pucci",
+   "focus": "휴머노이드 iCub·ergoCub",
+   "arxiv": "au:\"Daniele Pucci\"",
+   "news": "Daniele Pucci robot"
+  },
+  {
+   "name": "Cognitive Robotics",
+   "inst": "TU Delft",
+   "country": "NL",
+   "pi": "Jens Kober",
+   "focus": "강화학습·로봇 제어",
+   "arxiv": "au:\"Jens Kober\"",
+   "news": "Jens Kober robot"
+  },
+  {
+   "name": "AdaComp Lab",
+   "inst": "NUS",
+   "country": "SG",
+   "pi": "David Hsu",
+   "focus": "불확실성 하 계획·로봇 학습",
+   "arxiv": "au:\"David Hsu\" AND cat:cs.RO",
+   "news": "David Hsu robot"
+  },
+  {
+   "name": "LinS Lab",
+   "inst": "NUS",
+   "country": "SG",
+   "pi": "Lin Shao",
+   "focus": "로봇 조작·촉각",
+   "arxiv": "au:\"Lin Shao\" AND cat:cs.RO",
+   "news": "Lin Shao robot"
+  },
+  {
+   "name": "Ogata Lab",
+   "inst": "Waseda University",
+   "country": "JP",
+   "pi": "Tetsuya Ogata",
+   "focus": "딥러닝 기반 로봇 동작 학습",
+   "arxiv": "au:\"Tetsuya Ogata\"",
+   "news": "Tetsuya Ogata robot"
+  },
+  {
+   "name": "Harada Lab",
+   "inst": "University of Tokyo",
+   "country": "JP",
+   "pi": "Tatsuya Harada",
+   "focus": "비전·로봇 학습",
+   "arxiv": "au:\"Tatsuya Harada\"",
+   "news": "Tatsuya Harada robot"
+  },
+  {
+   "name": "TRAIL",
+   "inst": "University of Toronto",
+   "country": "CA",
+   "pi": "Steven Waslander",
+   "focus": "자율주행 인식·SLAM",
+   "arxiv": "au:\"Steven L. Waslander\"",
+   "news": "Steven Waslander robot"
+  },
+  {
+   "name": "RVL",
+   "inst": "University of Toronto",
+   "country": "CA",
+   "pi": "Florian Shkurti",
+   "focus": "로봇 학습·해양 로봇",
+   "arxiv": "au:\"Florian Shkurti\"",
+   "news": "Florian Shkurti robot"
+  }
+ ],
+ "ecosystem": [
+  {
+   "layer": "두뇌",
+   "role": "로봇 AI 모델 (VLA·월드모델·파운데이션 모델)",
+   "kr": [
     {
-      "layer": "두뇌",
-      "role": "로봇 AI 모델 (VLA·월드모델·파운데이션 모델)",
-      "kr": [
-        {
-          "n": "리얼월드",
-          "g": "거르기",
-          "m": "비상장 · 퇴사율 62% · 투자 600억+"
-        },
-        {
-          "n": "마음AI",
-          "g": "거르기",
-          "m": "코스닥 · 퇴사율 44%"
-        },
-        {
-          "n": "네이버랩스",
-          "g": "거르기",
-          "m": "비상장 · 퇴사율 41% · 블라인드 4.5"
-        }
-      ],
-      "global": [
-        "Physical Intelligence (π0)",
-        "Google DeepMind (Gemini Robotics)",
-        "NVIDIA (GR00T·Cosmos)",
-        "Skild AI",
-        "Field AI"
-      ]
+     "n": "리얼월드",
+     "g": "거르기",
+     "m": "비상장 · 퇴사율 62% · 투자 600억+"
     },
     {
-      "layer": "몸",
-      "role": "휴머노이드·4족 보행 완성품",
-      "kr": [
-        {
-          "n": "레인보우로보틱스",
-          "g": "우선",
-          "m": "코스닥 · 삼성 35% · 퇴사율 18%"
-        },
-        {
-          "n": "홀리데이로보틱스",
-          "g": "우선",
-          "m": "비상장 · 퇴사율 9% · 투자 1,725억"
-        },
-        {
-          "n": "라이온로보틱스",
-          "g": "우선",
-          "m": "비상장 · 퇴사율 7% · 방산 수출"
-        },
-        {
-          "n": "로브로스",
-          "g": "보통",
-          "m": "비상장 · 퇴사율 33%"
-        },
-        {
-          "n": "에이로봇",
-          "g": "보통",
-          "m": "비상장 · 정부과제 의존"
-        },
-        {
-          "n": "위로보틱스",
-          "g": "보통",
-          "m": "비상장 · 시리즈B 950억"
-        },
-        {
-          "n": "두산로보틱스",
-          "g": "보통",
-          "m": "코스피 · 연봉 최고·적자 확대"
-        }
-      ],
-      "global": [
-        "Tesla (Optimus)",
-        "Figure",
-        "Agility Robotics",
-        "Boston Dynamics",
-        "Unitree",
-        "1X",
-        "Apptronik",
-        "UBTech"
-      ]
+     "n": "마음AI",
+     "g": "거르기",
+     "m": "코스닥 · 퇴사율 44%"
     },
     {
-      "layer": "부품",
-      "role": "액추에이터·로봇 핸드·센서",
-      "kr": [
-        {
-          "n": "로보티즈",
-          "g": "보통",
-          "m": "코스닥 · 수출 70%"
-        },
-        {
-          "n": "테솔로",
-          "g": "보통",
-          "m": "비상장 · 해외>국내 · 연봉 낮음"
-        },
-        {
-          "n": "에이딘로보틱스",
-          "g": "우선",
-          "m": "비상장 · 퇴사율 14%"
-        }
-      ],
-      "global": [
-        "Harmonic Drive Systems",
-        "Hesai (LiDAR)",
-        "Ouster (LiDAR)",
-        "NVIDIA Jetson",
-        "Maxon"
-      ]
+     "n": "네이버랩스",
+     "g": "거르기",
+     "m": "비상장 · 퇴사율 41% · 블라인드 4.5"
     },
     {
-      "layer": "인식·공간",
-      "role": "SLAM·3D 인식·공간 복원",
-      "kr": [
-        {
-          "n": "씨메스로보틱스",
-          "g": "보통",
-          "m": "코스닥 · 해외 36%"
-        },
-        {
-          "n": "뉴빌리티",
-          "g": "우선",
-          "m": "비상장 · 퇴사율 19%"
-        },
-        {
-          "n": "서울로보틱스",
-          "g": "거르기",
-          "m": "비상장 · 퇴사율 46%"
-        },
-        {
-          "n": "큐픽스",
-          "g": "미조사",
-          "m": "3D 디지털 트윈"
-        }
-      ],
-      "global": [
-        "SLAMTEC",
-        "Orbbec",
-        "Luxonis",
-        "Intel RealSense"
-      ]
+     "n": "플라잎",
+     "g": "거르기",
+     "m": "AI 로봇 솔루션 · 퇴사율 53%"
     },
     {
-      "layer": "데이터·시뮬레이션",
-      "role": "학습 데이터 수집·가상환경·Sim2Real",
-      "kr": [
-        {
-          "n": "슈퍼브AI",
-          "g": "미조사",
-          "m": "Real-to-Sim·데이터"
-        },
-        {
-          "n": "이노시뮬레이션",
-          "g": "미조사",
-          "m": "코스닥 · 시뮬레이션"
-        }
-      ],
-      "global": [
-        "NVIDIA Isaac Sim·Omniverse",
-        "Scale AI",
-        "Hugging Face LeRobot",
-        "MuJoCo (DeepMind)"
-      ]
-    },
-    {
-      "layer": "실증·응용",
-      "role": "물류·제조·의료·국방 현장 적용",
-      "kr": [
-        {
-          "n": "HD현대로보틱스",
-          "g": "우선",
-          "m": "비상장 · 퇴사율 10%"
-        },
-        {
-          "n": "큐렉소",
-          "g": "우선",
-          "m": "코스닥 · 수술로봇 · 흑자"
-        },
-        {
-          "n": "빅웨이브로보틱스",
-          "g": "우선",
-          "m": "코스닥 · 국내 위주"
-        },
-        {
-          "n": "클로봇",
-          "g": "보통",
-          "m": "코스닥 · 물류 SI"
-        },
-        {
-          "n": "베어로보틱스",
-          "g": "보통",
-          "m": "LG 57% · 해외 중심"
-        },
-        {
-          "n": "트위니",
-          "g": "거르기",
-          "m": "직전 1년 퇴사율 79%"
-        }
-      ],
-      "global": [
-        "Amazon Robotics",
-        "Symbotic",
-        "Locus Robotics",
-        "Intuitive Surgical"
-      ]
+     "n": "마키나락스",
+     "g": "미조사",
+     "m": "산업 AI 플랫폼"
     }
-  ]
+   ],
+   "global": [
+    "Physical Intelligence (π0)",
+    "Google DeepMind (Gemini Robotics)",
+    "NVIDIA (GR00T·Cosmos)",
+    "Skild AI",
+    "Field AI",
+    "OpenAI (로보틱스)"
+   ]
+  },
+  {
+   "layer": "몸",
+   "role": "휴머노이드·4족 보행 완성품",
+   "kr": [
+    {
+     "n": "레인보우로보틱스",
+     "g": "우선",
+     "m": "코스닥 · 삼성 35% · 퇴사율 18%"
+    },
+    {
+     "n": "홀리데이로보틱스",
+     "g": "우선",
+     "m": "비상장 · 퇴사율 9% · 투자 1,725억"
+    },
+    {
+     "n": "라이온로보틱스",
+     "g": "우선",
+     "m": "비상장 · 퇴사율 7% · 방산 수출"
+    },
+    {
+     "n": "로브로스",
+     "g": "보통",
+     "m": "비상장 · 퇴사율 33%"
+    },
+    {
+     "n": "에이로봇",
+     "g": "보통",
+     "m": "비상장 · 정부과제 의존"
+    },
+    {
+     "n": "위로보틱스",
+     "g": "보통",
+     "m": "비상장 · 시리즈B 950억"
+    },
+    {
+     "n": "두산로보틱스",
+     "g": "보통",
+     "m": "코스피 · 연봉 최고·적자 확대"
+    },
+    {
+     "n": "티로보틱스",
+     "g": "보통",
+     "m": "코스닥 · 진공로봇·AMR · 퇴사율 27%"
+    },
+    {
+     "n": "로보스타",
+     "g": "보통",
+     "m": "코스닥 · LG전자 33% · 퇴사율 31%"
+    },
+    {
+     "n": "삼성전자 미래로봇추진단",
+     "g": "미조사",
+     "m": "휴머노이드 · 레인보우 최대주주"
+    },
+    {
+     "n": "LG전자 로봇사업",
+     "g": "미조사",
+     "m": "서비스 로봇 · 베어로보틱스 최대주주"
+    },
+    {
+     "n": "한화로보틱스",
+     "g": "미조사",
+     "m": "협동로봇 · 한화 계열"
+    },
+    {
+     "n": "현대위아",
+     "g": "미조사",
+     "m": "코스피 · 협동로봇·물류로봇"
+    },
+    {
+     "n": "나우로보틱스",
+     "g": "미조사",
+     "m": "산업용·직교 로봇"
+    },
+    {
+     "n": "휴림로봇",
+     "g": "미조사",
+     "m": "코스닥 · 산업용 로봇"
+    },
+    {
+     "n": "뉴로메카",
+     "g": "거르기",
+     "m": "코스닥 · 협동로봇 · 퇴사율 55%"
+    },
+    {
+     "n": "유일로보틱스",
+     "g": "거르기",
+     "m": "코스닥 · 매출 -20% · 잡플래닛 1.8"
+    },
+    {
+     "n": "엔젤로보틱스",
+     "g": "거르기",
+     "m": "코스닥 · 웨어러블 · 대표 사임"
+    }
+   ],
+   "global": [
+    "Tesla (Optimus)",
+    "Figure",
+    "Agility Robotics",
+    "Boston Dynamics",
+    "Unitree",
+    "1X",
+    "Apptronik",
+    "UBTech",
+    "AgiBot (智元)",
+    "Galbot (银河通用)",
+    "Fourier"
+   ]
+  },
+  {
+   "layer": "부품",
+   "role": "액추에이터·로봇 핸드·센서",
+   "kr": [
+    {
+     "n": "로보티즈",
+     "g": "보통",
+     "m": "코스닥 · 수출 70%"
+    },
+    {
+     "n": "테솔로",
+     "g": "보통",
+     "m": "비상장 · 해외>국내 · 연봉 낮음"
+    },
+    {
+     "n": "에이딘로보틱스",
+     "g": "우선",
+     "m": "비상장 · 퇴사율 14%"
+    },
+    {
+     "n": "에스비비테크",
+     "g": "미조사",
+     "m": "코스닥 · 로봇 감속기"
+    },
+    {
+     "n": "에스피지",
+     "g": "미조사",
+     "m": "코스닥 · 감속기·모터"
+    },
+    {
+     "n": "하이젠알앤엠",
+     "g": "미조사",
+     "m": "코스닥 · 서보모터"
+    },
+    {
+     "n": "알에스오토메이션",
+     "g": "미조사",
+     "m": "코스닥 · 모션 제어·드라이브"
+    },
+    {
+     "n": "삼현",
+     "g": "미조사",
+     "m": "코스닥 · 액추에이터·구동 모듈"
+    },
+    {
+     "n": "우림피티에스",
+     "g": "미조사",
+     "m": "코스닥 · 감속기"
+    },
+    {
+     "n": "원익로보틱스",
+     "g": "미조사",
+     "m": "로봇 핸드 · 원익 계열"
+    }
+   ],
+   "global": [
+    "Harmonic Drive Systems",
+    "Hesai (LiDAR)",
+    "Ouster (LiDAR)",
+    "NVIDIA Jetson",
+    "Maxon",
+    "Schaeffler",
+    "Nidec"
+   ]
+  },
+  {
+   "layer": "인식·공간",
+   "role": "SLAM·3D 인식·공간 복원",
+   "kr": [
+    {
+     "n": "씨메스로보틱스",
+     "g": "보통",
+     "m": "코스닥 · 해외 36%"
+    },
+    {
+     "n": "뉴빌리티",
+     "g": "우선",
+     "m": "비상장 · 퇴사율 19%"
+    },
+    {
+     "n": "서울로보틱스",
+     "g": "거르기",
+     "m": "비상장 · 퇴사율 46%"
+    },
+    {
+     "n": "큐픽스",
+     "g": "미조사",
+     "m": "3D 디지털 트윈"
+    },
+    {
+     "n": "에스오에스랩",
+     "g": "미조사",
+     "m": "코스닥 · 라이다"
+    },
+    {
+     "n": "비트센싱",
+     "g": "미조사",
+     "m": "4D 이미징 레이더"
+    },
+    {
+     "n": "라온피플",
+     "g": "미조사",
+     "m": "코스닥 · 머신비전"
+    },
+    {
+     "n": "스트라드비젼",
+     "g": "미조사",
+     "m": "차량용 비전 AI"
+    },
+    {
+     "n": "모빌테크",
+     "g": "미조사",
+     "m": "라이다 3D 지도·디지털 트윈"
+    }
+   ],
+   "global": [
+    "SLAMTEC",
+    "Orbbec",
+    "Luxonis",
+    "Intel RealSense",
+    "Livox (DJI)",
+    "RoboSense"
+   ]
+  },
+  {
+   "layer": "데이터·시뮬레이션",
+   "role": "학습 데이터 수집·가상환경·Sim2Real",
+   "kr": [
+    {
+     "n": "슈퍼브AI",
+     "g": "미조사",
+     "m": "Real-to-Sim·데이터"
+    },
+    {
+     "n": "이노시뮬레이션",
+     "g": "미조사",
+     "m": "코스닥 · 시뮬레이션"
+    },
+    {
+     "n": "모라이",
+     "g": "미조사",
+     "m": "자율주행·로봇 시뮬레이션"
+    },
+    {
+     "n": "크라우드웍스",
+     "g": "미조사",
+     "m": "코스닥 · AI 학습 데이터"
+    },
+    {
+     "n": "셀렉트스타",
+     "g": "미조사",
+     "m": "AI 데이터·평가"
+    },
+    {
+     "n": "테스트웍스",
+     "g": "미조사",
+     "m": "AI 데이터 가공"
+    }
+   ],
+   "global": [
+    "NVIDIA Isaac Sim·Omniverse",
+    "Scale AI",
+    "Hugging Face LeRobot",
+    "MuJoCo (DeepMind)",
+    "Genesis AI"
+   ]
+  },
+  {
+   "layer": "실증·응용",
+   "role": "물류·제조·의료·국방 현장 적용",
+   "kr": [
+    {
+     "n": "HD현대로보틱스",
+     "g": "우선",
+     "m": "비상장 · 퇴사율 10%"
+    },
+    {
+     "n": "큐렉소",
+     "g": "우선",
+     "m": "코스닥 · 수술로봇 · 흑자"
+    },
+    {
+     "n": "빅웨이브로보틱스",
+     "g": "우선",
+     "m": "코스닥 · 국내 위주"
+    },
+    {
+     "n": "클로봇",
+     "g": "보통",
+     "m": "코스닥 · 물류 SI"
+    },
+    {
+     "n": "베어로보틱스",
+     "g": "보통",
+     "m": "LG 57% · 해외 중심"
+    },
+    {
+     "n": "트위니",
+     "g": "거르기",
+     "m": "직전 1년 퇴사율 79%"
+    },
+    {
+     "n": "고영테크놀러지",
+     "g": "미조사",
+     "m": "코스닥 · 뇌수술 로봇·3D 검사"
+    },
+    {
+     "n": "미래컴퍼니",
+     "g": "미조사",
+     "m": "코스닥 · 수술로봇 레보아이"
+    },
+    {
+     "n": "브이디컴퍼니",
+     "g": "미조사",
+     "m": "서빙 로봇"
+    },
+    {
+     "n": "마로로봇테크",
+     "g": "미조사",
+     "m": "물류 AMR"
+    },
+    {
+     "n": "시스콘",
+     "g": "미조사",
+     "m": "물류 AMR"
+    },
+    {
+     "n": "현대무벡스",
+     "g": "미조사",
+     "m": "물류 자동화"
+    },
+    {
+     "n": "포스코DX",
+     "g": "미조사",
+     "m": "코스피 · 산업 자동화·로봇"
+    },
+    {
+     "n": "우아한형제들 로봇",
+     "g": "미조사",
+     "m": "배달 로봇 딜리"
+    },
+    {
+     "n": "로보아르테",
+     "g": "미조사",
+     "m": "치킨 조리 로봇"
+    },
+    {
+     "n": "에니아이",
+     "g": "미조사",
+     "m": "햄버거 조리 로봇"
+    },
+    {
+     "n": "엑스와이지",
+     "g": "미조사",
+     "m": "카페 로봇"
+    },
+    {
+     "n": "한국로보틱스",
+     "g": "거르기",
+     "m": "잡플래닛 1.3"
+    }
+   ],
+   "global": [
+    "Amazon Robotics",
+    "Symbotic",
+    "Locus Robotics",
+    "Intuitive Surgical",
+    "Zipline",
+    "Serve Robotics"
+   ]
+  }
+ ]
 }
