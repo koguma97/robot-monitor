@@ -653,7 +653,10 @@
    "news": "황보제민 KAIST",
    "news_keys": [
     "라이온로보틱스"
-   ]
+   ],
+   "h": 29,
+   "cites": 11379,
+   "oa_id": "https://openalex.org/A5080397455"
   },
   {
    "name": "Urban Robotics Lab",
@@ -662,7 +665,10 @@
    "pi": "명현",
    "focus": "SLAM·필드 로봇",
    "arxiv": "au:\"Hyun Myung\"",
-   "news": "명현 KAIST 로봇"
+   "news": "명현 KAIST 로봇",
+   "h": 48,
+   "cites": 8515,
+   "oa_id": "A5059521863"
   },
   {
    "name": "RPM Robotics Lab",
@@ -671,7 +677,10 @@
    "pi": "김아영",
    "focus": "SLAM·센서 퓨전·열화상/레이더 인식",
    "arxiv": "au:\"Ayoung Kim\"",
-   "news": "김아영 서울대 로봇"
+   "news": "김아영 서울대 로봇",
+   "h": 42,
+   "cites": 8184,
+   "oa_id": "https://openalex.org/A5100740100"
   },
   {
    "name": "DYROS",
@@ -680,7 +689,10 @@
    "pi": "박재흥",
    "focus": "휴머노이드·전신 제어",
    "arxiv": "au:\"Jaeheung Park\" AND cat:cs.RO",
-   "news": "박재흥 서울대 휴머노이드"
+   "news": "박재흥 서울대 휴머노이드",
+   "h": 32,
+   "cites": 4686,
+   "oa_id": "https://openalex.org/A5031070386"
   },
   {
    "name": "INRoL",
@@ -689,7 +701,10 @@
    "pi": "이동준",
    "focus": "햅틱·드론·로봇 제어",
    "arxiv": "au:\"Dongjun Lee\" AND cat:cs.RO",
-   "news": "이동준 서울대 로봇"
+   "news": "이동준 서울대 로봇",
+   "h": 42,
+   "cites": 7727,
+   "oa_id": "https://openalex.org/A5100626026"
   },
   {
    "name": "USRG",
@@ -698,7 +713,10 @@
    "pi": "심현철",
    "focus": "무인기·자율주행",
    "arxiv": "au:\"David Hyunchul Shim\"",
-   "news": "심현철 KAIST"
+   "news": "심현철 KAIST",
+   "h": 41,
+   "cites": 6925,
+   "oa_id": "https://openalex.org/A5053591461"
   },
   {
    "name": "주경돈 교수팀",
@@ -707,7 +725,10 @@
    "pi": "주경돈",
    "focus": "3D 비전·AI SLAM",
    "arxiv": "au:\"Kyungdon Joo\"",
-   "news": "주경돈 UNIST"
+   "news": "주경돈 UNIST",
+   "h": 19,
+   "cites": 1824,
+   "oa_id": "https://openalex.org/A5016637653"
   },
   {
    "name": "Robotic Systems Lab",
@@ -720,7 +741,10 @@
    "news_keys": [
     "ANYmal",
     "ANYbotics"
-   ]
+   ],
+   "h": 97,
+   "cites": 41650,
+   "oa_id": "https://openalex.org/A5044258783"
   },
   {
    "name": "RAIL",
@@ -729,7 +753,10 @@
    "pi": "Sergey Levine",
    "focus": "로봇 학습·강화학습 (Physical Intelligence 공동창업)",
    "arxiv": "au:\"Sergey Levine\"",
-   "news": "Sergey Levine robot"
+   "news": "Sergey Levine robot",
+   "h": 209,
+   "cites": 258553,
+   "oa_id": "https://openalex.org/A5026322200"
   },
   {
    "name": "IRIS Lab",
@@ -738,7 +765,10 @@
    "pi": "Chelsea Finn",
    "focus": "로봇 학습·VLA",
    "arxiv": "au:\"Chelsea Finn\"",
-   "news": "Chelsea Finn robot"
+   "news": "Chelsea Finn robot",
+   "h": 134,
+   "cites": 157022,
+   "oa_id": "https://openalex.org/A5005431772"
   },
   {
    "name": "REAL Lab",
@@ -747,7 +777,10 @@
    "pi": "Shuran Song",
    "focus": "조작·데이터 수집 (UMI)",
    "arxiv": "au:\"Shuran Song\"",
-   "news": "Shuran Song robot"
+   "news": "Shuran Song robot",
+   "h": 80,
+   "cites": 62562,
+   "oa_id": "https://openalex.org/A5004644695"
   },
   {
    "name": "Robot Locomotion Group",
@@ -756,7 +789,10 @@
    "pi": "Russ Tedrake",
    "focus": "제어·조작·TRI 대규모 행동 모델",
    "arxiv": "au:\"Russ Tedrake\"",
-   "news": "Russ Tedrake"
+   "news": "Russ Tedrake",
+   "h": 83,
+   "cites": 35290,
+   "oa_id": "https://openalex.org/A5074291890"
   },
   {
    "name": "Pathak Lab",
@@ -768,7 +804,10 @@
    "news": "Deepak Pathak Skild",
    "news_keys": [
     "Skild"
-   ]
+   ],
+   "h": 55,
+   "cites": 25995,
+   "oa_id": "https://openalex.org/A5101851026"
   },
   {
    "name": "GEAR Lab",
@@ -780,7 +819,10 @@
    "news": "NVIDIA GR00T",
    "news_keys": [
     "GR00T"
-   ]
+   ],
+   "h": 88,
+   "cites": 59819,
+   "oa_id": "https://openalex.org/A5030826237"
   },
   {
    "name": "Wang Lab",
@@ -798,7 +840,10 @@
    "pi": "Daniel Cremers",
    "focus": "Visual SLAM·3D 비전",
    "arxiv": "au:\"Daniel Cremers\"",
-   "news": "Daniel Cremers TUM"
+   "news": "Daniel Cremers TUM",
+   "h": 120,
+   "cites": 74898,
+   "oa_id": "https://openalex.org/A5087710605"
   },
   {
    "name": "Robot Vision Group",
@@ -807,7 +852,10 @@
    "pi": "Andrew Davison",
    "focus": "SLAM·Spatial AI",
    "arxiv": "au:\"Andrew J. Davison\"",
-   "news": "Andrew Davison SLAM"
+   "news": "Andrew Davison SLAM",
+   "h": 80,
+   "cites": 51035,
+   "oa_id": "https://openalex.org/A5108137333"
   },
   {
    "name": "DRCD Lab",
@@ -816,7 +864,10 @@
    "pi": "박해원",
    "focus": "4족·휴머노이드 동역학 제어",
    "arxiv": "au:\"Hae-Won Park\"",
-   "news": "박해원 KAIST 로봇"
+   "news": "박해원 KAIST 로봇",
+   "h": 31,
+   "cites": 3838,
+   "oa_id": "https://openalex.org/A5090151532"
   },
   {
    "name": "Visual Intelligence Lab",
@@ -825,7 +876,10 @@
    "pi": "윤국진",
    "focus": "3D 비전·이벤트 카메라·자율주행 인식",
    "arxiv": "au:\"Kuk-Jin Yoon\"",
-   "news": "윤국진 KAIST"
+   "news": "윤국진 KAIST",
+   "h": 48,
+   "cites": 11684,
+   "oa_id": "https://openalex.org/A5113931494"
   },
   {
    "name": "RIRO Lab",
@@ -834,7 +888,10 @@
    "pi": "박대형",
    "focus": "자연어 기반 로봇 조작·작업 계획",
    "arxiv": "au:\"Daehyung Park\"",
-   "news": "박대형 KAIST 로봇"
+   "news": "박대형 KAIST 로봇",
+   "h": 19,
+   "cites": 3466,
+   "oa_id": "https://openalex.org/A5074295573"
   },
   {
    "name": "Visual AI Group",
@@ -843,7 +900,10 @@
    "pi": "성민혁",
    "focus": "3D 생성·기하 딥러닝",
    "arxiv": "au:\"Minhyuk Sung\"",
-   "news": "성민혁 KAIST"
+   "news": "성민혁 KAIST",
+   "h": 29,
+   "cites": 3008,
+   "oa_id": "https://openalex.org/A5004099860"
   },
   {
    "name": "Biorobotics Lab",
@@ -852,7 +912,10 @@
    "pi": "조규진",
    "focus": "소프트 로봇·웨어러블",
    "arxiv": "au:\"Kyu-Jin Cho\"",
-   "news": "조규진 서울대 로봇"
+   "news": "조규진 서울대 로봇",
+   "h": 58,
+   "cites": 13728,
+   "oa_id": "https://openalex.org/A5062631070"
   },
   {
    "name": "LARR",
@@ -861,7 +924,10 @@
    "pi": "김현진",
    "focus": "드론·자율 로봇 제어",
    "arxiv": "au:\"H. Jin Kim\"",
-   "news": "김현진 서울대 드론"
+   "news": "김현진 서울대 드론",
+   "h": 53,
+   "cites": 10415,
+   "oa_id": "https://openalex.org/A5073996122"
   },
   {
    "name": "RLLAB",
@@ -870,7 +936,10 @@
    "pi": "오성회",
    "focus": "로봇 학습·강화학습",
    "arxiv": "au:\"Songhwai Oh\"",
-   "news": "오성회 서울대 로봇"
+   "news": "오성회 서울대 로봇",
+   "h": 39,
+   "cites": 5447,
+   "oa_id": "https://openalex.org/A5033764106"
   },
   {
    "name": "Robotics Lab",
@@ -879,7 +948,10 @@
    "pi": "박종우",
    "focus": "로봇 기하학·매니퓰레이션",
    "arxiv": "au:\"Frank C. Park\"",
-   "news": "박종우 서울대 로봇"
+   "news": "박종우 서울대 로봇",
+   "h": 51,
+   "cites": 11493,
+   "oa_id": "A5009036246"
   },
   {
    "name": "Computer Vision Lab",
@@ -888,7 +960,10 @@
    "pi": "조민수",
    "focus": "비전·대응점 학습",
    "arxiv": "au:\"Minsu Cho\" AND cat:cs.CV",
-   "news": "조민수 POSTECH"
+   "news": "조민수 POSTECH",
+   "h": 57,
+   "cites": 15490,
+   "oa_id": "https://openalex.org/A5101998656"
   },
   {
    "name": "BiRC",
@@ -897,7 +972,10 @@
    "pi": "배준범",
    "focus": "로봇 핸드·웨어러블 로봇",
    "arxiv": "au:\"Joonbum Bae\"",
-   "news": "배준범 UNIST 로봇"
+   "news": "배준범 UNIST 로봇",
+   "h": 37,
+   "cites": 4925,
+   "oa_id": "https://openalex.org/A5041267142"
   },
   {
    "name": "이규빈 교수팀",
@@ -906,7 +984,10 @@
    "pi": "이규빈",
    "focus": "로봇 비전·조작",
    "arxiv": "au:\"Kyoobin Lee\"",
-   "news": "이규빈 GIST 로봇"
+   "news": "이규빈 GIST 로봇",
+   "h": 28,
+   "cites": 2873,
+   "oa_id": "https://openalex.org/A5031483606"
   },
   {
    "name": "Robot Learning Lab",
@@ -915,7 +996,10 @@
    "pi": "Pieter Abbeel",
    "focus": "로봇 학습·강화학습 (Covariant 공동창업)",
    "arxiv": "au:\"Pieter Abbeel\"",
-   "news": "Pieter Abbeel robot"
+   "news": "Pieter Abbeel robot",
+   "h": 187,
+   "cites": 251371,
+   "oa_id": "https://openalex.org/A5049349154"
   },
   {
    "name": "Malik Group",
@@ -924,7 +1008,10 @@
    "pi": "Jitendra Malik",
    "focus": "비전·보행/휴머노이드 학습",
    "arxiv": "au:\"Jitendra Malik\"",
-   "news": "Jitendra Malik robot"
+   "news": "Jitendra Malik robot",
+   "h": 173,
+   "cites": 227740,
+   "oa_id": "https://openalex.org/A5001594573"
   },
   {
    "name": "AUTOLAB",
@@ -933,7 +1020,10 @@
    "pi": "Ken Goldberg",
    "focus": "그래스핑·수술 로봇",
    "arxiv": "au:\"Ken Goldberg\"",
-   "news": "Ken Goldberg robot"
+   "news": "Ken Goldberg robot",
+   "h": 67,
+   "cites": 24664,
+   "oa_id": "https://openalex.org/A5050342525"
   },
   {
    "name": "Stanford Vision and Learning Lab",
@@ -942,7 +1032,10 @@
    "pi": "Fei-Fei Li · Jiajun Wu",
    "focus": "공간 지능·로봇 벤치마크 (BEHAVIOR)",
    "arxiv": "au:\"Jiajun Wu\"",
-   "news": "Fei-Fei Li spatial intelligence"
+   "news": "Fei-Fei Li spatial intelligence",
+   "h": 100,
+   "cites": 61814,
+   "oa_id": "https://openalex.org/A5100621605"
   },
   {
    "name": "ILIAD",
@@ -951,7 +1044,10 @@
    "pi": "Dorsa Sadigh",
    "focus": "인간-로봇 상호작용·VLA",
    "arxiv": "au:\"Dorsa Sadigh\"",
-   "news": "Dorsa Sadigh robot"
+   "news": "Dorsa Sadigh robot",
+   "h": 79,
+   "cites": 57940,
+   "oa_id": "https://openalex.org/A5080725225"
   },
   {
    "name": "Improbable AI Lab",
@@ -960,7 +1056,10 @@
    "pi": "Pulkit Agrawal",
    "focus": "강화학습·조작·보행",
    "arxiv": "au:\"Pulkit Agrawal\"",
-   "news": "Pulkit Agrawal robot"
+   "news": "Pulkit Agrawal robot",
+   "h": 57,
+   "cites": 19159,
+   "oa_id": "https://openalex.org/A5111774389"
   },
   {
    "name": "SPARK Lab",
@@ -969,7 +1068,10 @@
    "pi": "Luca Carlone",
    "focus": "SLAM·3D 장면 그래프 (Kimera)",
    "arxiv": "au:\"Luca Carlone\"",
-   "news": "Luca Carlone MIT SLAM"
+   "news": "Luca Carlone MIT SLAM",
+   "h": 66,
+   "cites": 24094,
+   "oa_id": "https://openalex.org/A5042157108"
   },
   {
    "name": "Distributed Robotics Lab",
@@ -978,7 +1080,10 @@
    "pi": "Daniela Rus",
    "focus": "소프트 로봇·자율주행",
    "arxiv": "au:\"Daniela Rus\"",
-   "news": "Daniela Rus robot"
+   "news": "Daniela Rus robot",
+   "h": 145,
+   "cites": 89478,
+   "oa_id": "https://openalex.org/A5066830185"
   },
   {
    "name": "AirLab",
@@ -987,7 +1092,10 @@
    "pi": "Sebastian Scherer",
    "focus": "드론·LiDAR/Visual SLAM",
    "arxiv": "au:\"Sebastian Scherer\"",
-   "news": "Sebastian Scherer robot"
+   "news": "Sebastian Scherer robot",
+   "h": 69,
+   "cites": 23015,
+   "oa_id": "https://openalex.org/A5032584934"
   },
   {
    "name": "Robot Perception Lab",
@@ -1005,7 +1113,10 @@
    "pi": "Dieter Fox",
    "focus": "로봇 인식·조작 (NVIDIA 로보틱스 연구)",
    "arxiv": "au:\"Dieter Fox\"",
-   "news": "Dieter Fox robot"
+   "news": "Dieter Fox robot",
+   "h": 141,
+   "cites": 84285,
+   "oa_id": "https://openalex.org/A5108257764"
   },
   {
    "name": "Kumar Lab",
@@ -1014,7 +1125,10 @@
    "pi": "Vijay Kumar",
    "focus": "군집 드론·항공 로봇",
    "arxiv": "au:\"Vijay Kumar\" AND cat:cs.RO",
-   "news": "Vijay Kumar robot"
+   "news": "Vijay Kumar robot",
+   "h": 115,
+   "cites": 50172,
+   "oa_id": "A5087021192"
   },
   {
    "name": "Daniilidis Group",
@@ -1023,7 +1137,10 @@
    "pi": "Kostas Daniilidis",
    "focus": "3D 비전·이벤트 카메라",
    "arxiv": "au:\"Kostas Daniilidis\"",
-   "news": "Kostas Daniilidis robot"
+   "news": "Kostas Daniilidis robot",
+   "h": 85,
+   "cites": 33566,
+   "oa_id": "https://openalex.org/A5050660826"
   },
   {
    "name": "Existential Robotics Lab",
@@ -1032,7 +1149,10 @@
    "pi": "Nikolay Atanasov",
    "focus": "SLAM·능동 탐사",
    "arxiv": "au:\"Nikolay Atanasov\"",
-   "news": "Nikolay Atanasov robot"
+   "news": "Nikolay Atanasov robot",
+   "h": 38,
+   "cites": 6543,
+   "oa_id": "https://openalex.org/A5066400889"
   },
   {
    "name": "TEA Lab",
@@ -1041,7 +1161,10 @@
    "pi": "Huazhe Xu (许华哲)",
    "focus": "시각-촉각 조작·강화학습",
    "arxiv": "au:\"Huazhe Xu\"",
-   "news": "Huazhe Xu (许华哲) robot"
+   "news": "Huazhe Xu (许华哲) robot",
+   "h": 46,
+   "cites": 9542,
+   "oa_id": "https://openalex.org/A5049093671"
   },
   {
    "name": "Li Yi 교수팀",
@@ -1050,7 +1173,10 @@
    "pi": "Li Yi (弋力)",
    "focus": "3D 비전·휴머노이드 상호작용",
    "arxiv": "au:\"Li Yi\" AND (cat:cs.RO OR cat:cs.CV)",
-   "news": "Li Yi (弋力) robot"
+   "news": "Li Yi (弋力) robot",
+   "h": 48,
+   "cites": 38341,
+   "oa_id": "A5100419940"
   },
   {
    "name": "Jianyu Chen 교수팀",
@@ -1085,7 +1211,10 @@
    "news_keys": [
     "Galbot",
     "갤봇"
-   ]
+   ],
+   "h": 50,
+   "cites": 11610,
+   "oa_id": "A5075606222"
   },
   {
    "name": "Hyperplane Lab",
@@ -1094,7 +1223,10 @@
    "pi": "Hao Dong (董豪)",
    "focus": "로봇 조작·어포던스",
    "arxiv": "au:\"Hao Dong\" AND cat:cs.RO",
-   "news": "Hao Dong (董豪) robot"
+   "news": "Hao Dong (董豪) robot",
+   "h": 56,
+   "cites": 15322,
+   "oa_id": "A5100709867"
   },
   {
    "name": "MVIG",
@@ -1103,7 +1235,10 @@
    "pi": "Cewu Lu (卢策吾)",
    "focus": "그래스핑 (GraspNet)·구현 AI",
    "arxiv": "au:\"Cewu Lu\"",
-   "news": "Cewu Lu (卢策吾) robot"
+   "news": "Cewu Lu (卢策吾) robot",
+   "h": 79,
+   "cites": 35975,
+   "oa_id": "https://openalex.org/A5010726528"
   },
   {
    "name": "FAST Lab",
@@ -1112,7 +1247,10 @@
    "pi": "Fei Gao (高飞)",
    "focus": "자율 드론·궤적 계획",
    "arxiv": "au:\"Fei Gao\" AND cat:cs.RO",
-   "news": "Fei Gao (高飞) robot"
+   "news": "Fei Gao (高飞) robot",
+   "h": 50,
+   "cites": 11200,
+   "oa_id": "A5086914377"
   },
   {
    "name": "APRIL Lab",
@@ -1121,7 +1259,10 @@
    "pi": "Rong Xiong (熊蓉)",
    "focus": "로봇 인식·SLAM·조작",
    "arxiv": "au:\"Rong Xiong\"",
-   "news": "Rong Xiong (熊蓉) robot"
+   "news": "Rong Xiong (熊蓉) robot",
+   "h": 40,
+   "cites": 6113,
+   "oa_id": "A5019081110"
   },
   {
    "name": "ZJU3DV",
@@ -1130,7 +1271,10 @@
    "pi": "Xiaowei Zhou (周晓巍)",
    "focus": "SLAM·3D 복원",
    "arxiv": "au:\"Xiaowei Zhou\" AND (cat:cs.CV OR cat:cs.RO)",
-   "news": "Xiaowei Zhou (周晓巍) robot"
+   "news": "Xiaowei Zhou (周晓巍) robot",
+   "h": 65,
+   "cites": 23540,
+   "oa_id": "https://openalex.org/A5101814482"
   },
   {
    "name": "Aerial Robotics Group",
@@ -1139,7 +1283,11 @@
    "pi": "Shaojie Shen (沈劭劼)",
    "focus": "항공 로봇·VINS-Mono",
    "arxiv": "au:\"Shaojie Shen\"",
-   "news": "Shaojie Shen (沈劭劼) robot"
+   "news": "Shaojie Shen (沈劭劼) robot",
+   "school": "HKUST",
+   "h": 69,
+   "cites": 25890,
+   "oa_id": "https://openalex.org/A5001947944"
   },
   {
    "name": "MaRS Lab",
@@ -1148,7 +1296,11 @@
    "pi": "Fu Zhang (张富)",
    "focus": "LiDAR SLAM (FAST-LIO)·드론",
    "arxiv": "au:\"Fu Zhang\" AND cat:cs.RO",
-   "news": "FAST-LIO MaRS lab"
+   "news": "FAST-LIO MaRS lab",
+   "school": "HKU",
+   "h": 50,
+   "cites": 12900,
+   "oa_id": "https://openalex.org/A5100460011"
   },
   {
    "name": "Applied AI Lab (A2I)",
@@ -1157,7 +1309,10 @@
    "pi": "Ingmar Posner",
    "focus": "로봇 학습·생성 모델",
    "arxiv": "au:\"Ingmar Posner\"",
-   "news": "Ingmar Posner robot"
+   "news": "Ingmar Posner robot",
+   "h": 48,
+   "cites": 9484,
+   "oa_id": "https://openalex.org/A5027013897"
   },
   {
    "name": "Dynamic Robot Systems",
@@ -1166,7 +1321,10 @@
    "pi": "Maurice Fallon",
    "focus": "4족 로봇 SLAM·필드 로봇",
    "arxiv": "au:\"Maurice Fallon\"",
-   "news": "Maurice Fallon robot"
+   "news": "Maurice Fallon robot",
+   "h": 49,
+   "cites": 9339,
+   "oa_id": "https://openalex.org/A5072974727"
   },
   {
    "name": "Robot Learning Lab",
@@ -1175,7 +1333,10 @@
    "pi": "Edward Johns",
    "focus": "모방 학습·조작",
    "arxiv": "au:\"Edward Johns\"",
-   "news": "Edward Johns robot"
+   "news": "Edward Johns robot",
+   "h": 35,
+   "cites": 9676,
+   "oa_id": "https://openalex.org/A5080385974"
   },
   {
    "name": "SLMC",
@@ -1184,7 +1345,10 @@
    "pi": "Sethu Vijayakumar",
    "focus": "운동 제어·휴머노이드",
    "arxiv": "au:\"Sethu Vijayakumar\"",
-   "news": "Sethu Vijayakumar robot"
+   "news": "Sethu Vijayakumar robot",
+   "h": 51,
+   "cites": 11687,
+   "oa_id": "https://openalex.org/A5069715982"
   },
   {
    "name": "Zhibin Li 교수팀",
@@ -1193,7 +1357,10 @@
    "pi": "Zhibin (Alex) Li",
    "focus": "휴머노이드·보행 학습",
    "arxiv": "au:\"Zhibin Li\" AND cat:cs.RO",
-   "news": "Zhibin (Alex) Li robot"
+   "news": "Zhibin (Alex) Li robot",
+   "h": 35,
+   "cites": 3858,
+   "oa_id": "https://openalex.org/A5100351560"
   },
   {
    "name": "Prorok Lab",
@@ -1202,7 +1369,10 @@
    "pi": "Amanda Prorok",
    "focus": "멀티로봇·그래프 신경망",
    "arxiv": "au:\"Amanda Prorok\"",
-   "news": "Amanda Prorok robot"
+   "news": "Amanda Prorok robot",
+   "h": 33,
+   "cites": 5297,
+   "oa_id": "https://openalex.org/A5066624177"
   },
   {
    "name": "Robotics and Perception Group",
@@ -1211,7 +1381,10 @@
    "pi": "Davide Scaramuzza",
    "focus": "드론·이벤트 카메라·VIO",
    "arxiv": "au:\"Davide Scaramuzza\"",
-   "news": "Davide Scaramuzza robot"
+   "news": "Davide Scaramuzza robot",
+   "h": 133,
+   "cites": 74319,
+   "oa_id": "https://openalex.org/A5057116316"
   },
   {
    "name": "Autonomous Systems Lab",
@@ -1220,7 +1393,10 @@
    "pi": "Roland Siegwart",
    "focus": "자율 로봇·SLAM",
    "arxiv": "au:\"Roland Siegwart\"",
-   "news": "Roland Siegwart robot"
+   "news": "Roland Siegwart robot",
+   "h": 140,
+   "cites": 91025,
+   "oa_id": "https://openalex.org/A5083003222"
   },
   {
    "name": "LASA",
@@ -1229,7 +1405,10 @@
    "pi": "Aude Billard",
    "focus": "조작·모방 학습",
    "arxiv": "au:\"Aude Billard\"",
-   "news": "Aude Billard robot"
+   "news": "Aude Billard robot",
+   "h": 81,
+   "cites": 26199,
+   "oa_id": "https://openalex.org/A5090592452"
   },
   {
    "name": "Smart Robotics Lab",
@@ -1238,7 +1417,10 @@
    "pi": "Stefan Leutenegger",
    "focus": "Visual-Inertial SLAM·공간 AI",
    "arxiv": "au:\"Stefan Leutenegger\"",
-   "news": "Stefan Leutenegger robot"
+   "news": "Stefan Leutenegger robot",
+   "h": 46,
+   "cites": 23522,
+   "oa_id": "https://openalex.org/A5006726091"
   },
   {
    "name": "Learning Systems and Robotics Lab",
@@ -1247,7 +1429,10 @@
    "pi": "Angela Schoellig",
    "focus": "학습 기반 제어·드론",
    "arxiv": "au:\"Angela P. Schoellig\"",
-   "news": "Angela Schoellig robot"
+   "news": "Angela Schoellig robot",
+   "h": 53,
+   "cites": 13346,
+   "oa_id": "https://openalex.org/A5052147335"
   },
   {
    "name": "Photogrammetry & Robotics Lab",
@@ -1256,7 +1441,10 @@
    "pi": "Cyrill Stachniss",
    "focus": "LiDAR SLAM·농업 로봇",
    "arxiv": "au:\"Cyrill Stachniss\"",
-   "news": "Cyrill Stachniss robot"
+   "news": "Cyrill Stachniss robot",
+   "h": 85,
+   "cites": 41938,
+   "oa_id": "https://openalex.org/A5011166267"
   },
   {
    "name": "Intelligent Autonomous Systems",
@@ -1265,7 +1453,10 @@
    "pi": "Jan Peters",
    "focus": "로봇 학습·강화학습",
    "arxiv": "au:\"Jan Peters\" AND cat:cs.RO",
-   "news": "Jan Peters robot"
+   "news": "Jan Peters robot",
+   "h": 95,
+   "cites": 42800,
+   "oa_id": "https://openalex.org/A5071367253"
   },
   {
    "name": "Robot Learning Lab",
@@ -1274,7 +1465,10 @@
    "pi": "Abhinav Valada",
    "focus": "로봇 인식·장면 이해",
    "arxiv": "au:\"Abhinav Valada\"",
-   "news": "Abhinav Valada robot"
+   "news": "Abhinav Valada robot",
+   "h": 37,
+   "cites": 5439,
+   "oa_id": "https://openalex.org/A5137033836"
   },
   {
    "name": "WILLOW",
@@ -1283,7 +1477,10 @@
    "pi": "Cordelia Schmid",
    "focus": "비디오 이해·로봇 학습",
    "arxiv": "au:\"Cordelia Schmid\"",
-   "news": "Cordelia Schmid robot"
+   "news": "Cordelia Schmid robot",
+   "h": 152,
+   "cites": 134878,
+   "oa_id": "https://openalex.org/A5109890544"
   },
   {
    "name": "Robotics, Perception and Learning",
@@ -1292,7 +1489,10 @@
    "pi": "Danica Kragic",
    "focus": "그래스핑·조작",
    "arxiv": "au:\"Danica Kragic\"",
-   "news": "Danica Kragic robot"
+   "news": "Danica Kragic robot",
+   "h": 74,
+   "cites": 23294,
+   "oa_id": "https://openalex.org/A5023792180"
   },
   {
    "name": "AMI Lab",
@@ -1301,7 +1501,10 @@
    "pi": "Daniele Pucci",
    "focus": "휴머노이드 iCub·ergoCub",
    "arxiv": "au:\"Daniele Pucci\"",
-   "news": "Daniele Pucci robot"
+   "news": "Daniele Pucci robot",
+   "h": 31,
+   "cites": 3780,
+   "oa_id": "https://openalex.org/A5081455901"
   },
   {
    "name": "Cognitive Robotics",
@@ -1310,25 +1513,36 @@
    "pi": "Jens Kober",
    "focus": "강화학습·로봇 제어",
    "arxiv": "au:\"Jens Kober\"",
-   "news": "Jens Kober robot"
+   "news": "Jens Kober robot",
+   "h": 45,
+   "cites": 12596,
+   "oa_id": "https://openalex.org/A5035229829"
   },
   {
    "name": "AdaComp Lab",
-   "inst": "NUS",
+   "inst": "NUS 컴퓨터학과",
    "country": "SG",
    "pi": "David Hsu",
    "focus": "불확실성 하 계획·로봇 학습",
    "arxiv": "au:\"David Hsu\" AND cat:cs.RO",
-   "news": "David Hsu robot"
+   "news": "David Hsu robot",
+   "school": "NUS",
+   "h": 63,
+   "cites": 15355,
+   "oa_id": "https://openalex.org/A5082344124"
   },
   {
    "name": "LinS Lab",
-   "inst": "NUS",
+   "inst": "NUS 컴퓨터학과",
    "country": "SG",
    "pi": "Lin Shao",
    "focus": "로봇 조작·촉각",
    "arxiv": "au:\"Lin Shao\" AND cat:cs.RO",
-   "news": "Lin Shao robot"
+   "news": "Lin Shao robot",
+   "school": "NUS",
+   "h": 27,
+   "cites": 2311,
+   "oa_id": "A5100566831"
   },
   {
    "name": "Ogata Lab",
@@ -1337,7 +1551,10 @@
    "pi": "Tetsuya Ogata",
    "focus": "딥러닝 기반 로봇 동작 학습",
    "arxiv": "au:\"Tetsuya Ogata\"",
-   "news": "Tetsuya Ogata robot"
+   "news": "Tetsuya Ogata robot",
+   "h": 40,
+   "cites": 7789,
+   "oa_id": "https://openalex.org/A5055922202"
   },
   {
    "name": "Harada Lab",
@@ -1346,7 +1563,10 @@
    "pi": "Tatsuya Harada",
    "focus": "비전·로봇 학습",
    "arxiv": "au:\"Tatsuya Harada\"",
-   "news": "Tatsuya Harada robot"
+   "news": "Tatsuya Harada robot",
+   "h": 55,
+   "cites": 21514,
+   "oa_id": "https://openalex.org/A5042711470"
   },
   {
    "name": "TRAIL",
@@ -1355,7 +1575,10 @@
    "pi": "Steven Waslander",
    "focus": "자율주행 인식·SLAM",
    "arxiv": "au:\"Steven L. Waslander\"",
-   "news": "Steven Waslander robot"
+   "news": "Steven Waslander robot",
+   "h": 51,
+   "cites": 16146,
+   "oa_id": "https://openalex.org/A5024242059"
   },
   {
    "name": "RVL",
@@ -1364,7 +1587,595 @@
    "pi": "Florian Shkurti",
    "focus": "로봇 학습·해양 로봇",
    "arxiv": "au:\"Florian Shkurti\"",
-   "news": "Florian Shkurti robot"
+   "news": "Florian Shkurti robot",
+   "h": 33,
+   "cites": 5211,
+   "oa_id": "https://openalex.org/A5010648258"
+  },
+  {
+   "name": "CLeAR Lab",
+   "school": "NUS",
+   "inst": "NUS 컴퓨터학과",
+   "country": "SG",
+   "pi": "Harold Soh",
+   "focus": "촉각 인지·인간-로봇 협업",
+   "arxiv": "au:\"Harold Soh\"",
+   "news": "Harold Soh NUS",
+   "h": 39,
+   "cites": 6139,
+   "oa_id": "https://openalex.org/A5066073375"
+  },
+  {
+   "name": "CVRP Lab",
+   "school": "NUS",
+   "inst": "NUS 컴퓨터학과",
+   "country": "SG",
+   "pi": "Gim Hee Lee",
+   "focus": "3D 비전·로봇 인식·Spatial AI",
+   "arxiv": "au:\"Gim Hee Lee\"",
+   "news": "Gim Hee Lee NUS",
+   "h": 62,
+   "cites": 16389,
+   "oa_id": "https://openalex.org/A5071967339"
+  },
+  {
+   "name": "CVML Group",
+   "school": "NUS",
+   "inst": "NUS 컴퓨터학과",
+   "country": "SG",
+   "pi": "Angela Yao",
+   "focus": "비디오 이해·손/사람 3D 포즈",
+   "arxiv": "au:\"Angela Yao\"",
+   "news": "Angela Yao NUS",
+   "h": 47,
+   "cites": 9542,
+   "oa_id": "https://openalex.org/A5006278133"
+  },
+  {
+   "name": "MAGIC Lab",
+   "school": "NUS",
+   "inst": "NUS 컴퓨터학과",
+   "country": "SG",
+   "pi": "Jiafei Duan",
+   "focus": "로봇 조작·구현 AI",
+   "arxiv": "au:\"Jiafei Duan\"",
+   "news": "Jiafei Duan NUS",
+   "h": 25,
+   "cites": 4049,
+   "oa_id": "https://openalex.org/A5027184297"
+  },
+  {
+   "name": "LEMA",
+   "school": "NUS",
+   "inst": "NUS 컴퓨터학과",
+   "country": "SG",
+   "pi": "Yuejiang Liu",
+   "focus": "구현 에이전트 학습·적응",
+   "arxiv": "au:\"Yuejiang Liu\"",
+   "news": "Yuejiang Liu NUS",
+   "h": 18,
+   "cites": 2732,
+   "oa_id": "https://openalex.org/A5102810773"
+  },
+  {
+   "name": "Learning and Vision Lab",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Xinchao Wang",
+   "focus": "효율적 딥러닝·비전",
+   "arxiv": "au:\"Xinchao Wang\"",
+   "news": "Xinchao Wang NUS",
+   "h": 79,
+   "cites": 27472,
+   "oa_id": "A5015574447"
+  },
+  {
+   "name": "Show Lab",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Mike Zheng Shou",
+   "focus": "비디오 생성·월드 모델·로봇 학습",
+   "arxiv": "au:\"Mike Zheng Shou\"",
+   "news": "Mike Zheng Shou NUS",
+   "h": 61,
+   "cites": 18843,
+   "oa_id": "A5068937750"
+  },
+  {
+   "name": "Vision and AI Lab",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Robby T. Tan",
+   "focus": "악천후 비전·3D 인식",
+   "arxiv": "au:\"Robby T. Tan\"",
+   "news": "Robby T. Tan NUS",
+   "h": 52,
+   "cites": 16107,
+   "oa_id": "https://openalex.org/A5103147507"
+  },
+  {
+   "name": "Lin Zhao 교수팀 (NUS IRR)",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Lin Zhao",
+   "focus": "드론 계획·제어·강화학습",
+   "arxiv": "au:\"Lin Zhao\" AND cat:cs.RO",
+   "news": "Lin Zhao NUS",
+   "h": 19,
+   "cites": 1762,
+   "oa_id": "https://openalex.org/A5064240573"
+  },
+  {
+   "name": "Fan Shi 교수팀",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Fan Shi",
+   "focus": "물리 시뮬레이션·로봇 학습",
+   "arxiv": "au:\"Fan Shi\" AND cat:cs.RO",
+   "news": "Fan Shi NUS",
+   "h": 16,
+   "cites": 984,
+   "oa_id": "A5043420881"
+  },
+  {
+   "name": "Xingyu Liu 교수팀",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Xingyu Liu",
+   "focus": "로봇 비전·학습",
+   "arxiv": "au:\"Xingyu Liu\" AND cat:cs.RO",
+   "news": "Xingyu Liu NUS",
+   "h": 20,
+   "cites": 8633,
+   "oa_id": "A5101765870"
+  },
+  {
+   "name": "Armin Lederer 교수팀",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Armin Lederer",
+   "focus": "안전한 학습 기반 제어",
+   "arxiv": "au:\"Armin Lederer\"",
+   "news": "Armin Lederer NUS",
+   "h": 17,
+   "cites": 1024,
+   "oa_id": "https://openalex.org/A5023397248"
+  },
+  {
+   "name": "Social Robotics Lab",
+   "school": "NUS",
+   "inst": "NUS 전기컴퓨터공학과",
+   "country": "SG",
+   "pi": "Shuzhi Sam Ge",
+   "focus": "소셜 로봇·적응 제어",
+   "arxiv": "au:\"Shuzhi Sam Ge\"",
+   "news": "Shuzhi Sam Ge NUS",
+   "h": 119,
+   "cites": 65443,
+   "oa_id": "https://openalex.org/A5008501506"
+  },
+  {
+   "name": "Soft Robotics Lab",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Cecilia Laschi",
+   "focus": "소프트 로봇·문어 모사 로봇 (NUS 첨단로봇센터장)",
+   "arxiv": "au:\"Cecilia Laschi\"",
+   "news": "Cecilia Laschi NUS",
+   "h": 68,
+   "cites": 26564,
+   "oa_id": "https://openalex.org/A5045065209"
+  },
+  {
+   "name": "Marcelo Ang 교수팀",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Marcelo H. Ang Jr.",
+   "focus": "자율주행·조작·해양 로봇",
+   "arxiv": "au:\"Marcelo H. Ang\"",
+   "news": "Marcelo H. Ang Jr. NUS",
+   "oa_name": "Marcelo H. Ang",
+   "h": 52,
+   "cites": 12315,
+   "oa_id": "https://openalex.org/A5064469965"
+  },
+  {
+   "name": "MARMot Lab",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Guillaume Sartoretti",
+   "focus": "멀티로봇·분산 강화학습·보행",
+   "arxiv": "au:\"Guillaume Sartoretti\"",
+   "news": "Guillaume Sartoretti NUS",
+   "h": 29,
+   "cites": 3516,
+   "oa_id": "https://openalex.org/A5069667034"
+  },
+  {
+   "name": "Chew Chee Meng 교수팀",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Chew Chee Meng",
+   "focus": "휴머노이드·보행·만타가오리 로봇",
+   "arxiv": "au:\"Chee-Meng Chew\" OR au:\"Chee Meng Chew\"",
+   "news": "Chew Chee Meng NUS",
+   "oa_name": "Chee-Meng Chew",
+   "h": 30,
+   "cites": 3808,
+   "oa_id": "https://openalex.org/A5073468340"
+  },
+  {
+   "name": "G&M Lab",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Jianshu Zhou",
+   "focus": "그래스핑·조작·멀티모달 센싱 (2026 신설)",
+   "arxiv": "au:\"Jianshu Zhou\"",
+   "news": "Jianshu Zhou NUS",
+   "h": 26,
+   "cites": 2337,
+   "oa_id": "https://openalex.org/A5005976047"
+  },
+  {
+   "name": "Chui Chee Kong 교수팀",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Chui Chee Kong",
+   "focus": "의료 로봇·수술 시뮬레이션",
+   "arxiv": "au:\"Chee-Kong Chui\" OR au:\"Chee Kong Chui\"",
+   "news": "Chui Chee Kong NUS",
+   "oa_name": "Chee-Kong Chui",
+   "h": 36,
+   "cites": 4745,
+   "oa_id": "https://openalex.org/A5067394594"
+  },
+  {
+   "name": "CoRE Lab",
+   "school": "NUS",
+   "inst": "NUS 기계공학과",
+   "country": "SG",
+   "pi": "Hongying Zhang",
+   "focus": "소프트 로봇·종이접기 구조",
+   "arxiv": "au:\"Hongying Zhang\" AND cat:cs.RO",
+   "news": "Hongying Zhang NUS",
+   "h": 26,
+   "cites": 2334,
+   "oa_id": "A5100420493"
+  },
+  {
+   "name": "Evolution Innovation Lab",
+   "school": "NUS",
+   "inst": "NUS 의공학과",
+   "country": "SG",
+   "pi": "Raye Yeow",
+   "focus": "소프트 로봇·웨어러블 재활",
+   "arxiv": "au:\"Chen-Hua Yeow\" OR au:\"Raye Chen-Hua Yeow\"",
+   "news": "Raye Yeow NUS",
+   "oa_name": "Raye Chen-Hua Yeow"
+  },
+  {
+   "name": "Yu Haoyong 교수팀",
+   "school": "NUS",
+   "inst": "NUS 의공학과",
+   "country": "SG",
+   "pi": "Yu Haoyong",
+   "focus": "재활 로봇·외골격",
+   "arxiv": "au:\"Haoyong Yu\"",
+   "news": "Yu Haoyong NUS",
+   "oa_name": "Haoyong Yu",
+   "h": 58,
+   "cites": 13171,
+   "oa_id": "A5100383575"
+  },
+  {
+   "name": "Tee Research Group",
+   "school": "NUS",
+   "inst": "NUS 재료공학과",
+   "country": "SG",
+   "pi": "Benjamin Tee",
+   "focus": "전자 피부·촉각 센서",
+   "arxiv": "au:\"Benjamin C. K. Tee\"",
+   "news": "Benjamin Tee NUS",
+   "oa_name": "Benjamin C. K. Tee",
+   "h": 52,
+   "cites": 29588,
+   "oa_id": "https://openalex.org/A5011611778"
+  },
+  {
+   "name": "Xie Lihua 교수팀",
+   "school": "NTU",
+   "inst": "NTU 전기전자공학부",
+   "country": "SG",
+   "pi": "Lihua Xie",
+   "focus": "드론·UWB/LiDAR 위치추정·SLAM",
+   "arxiv": "au:\"Lihua Xie\"",
+   "news": "Lihua Xie NTU",
+   "h": 130,
+   "cites": 65148,
+   "oa_id": "https://openalex.org/A5100365448"
+  },
+  {
+   "name": "Pham Quang-Cuong 교수팀",
+   "school": "NTU",
+   "inst": "NTU 기계항공공학부",
+   "country": "SG",
+   "pi": "Quang-Cuong Pham",
+   "focus": "로봇 조작·궤적 최적화 (Eureka Robotics 창업)",
+   "arxiv": "au:\"Quang-Cuong Pham\"",
+   "news": "Quang-Cuong Pham NTU",
+   "h": 36,
+   "cites": 5463,
+   "oa_id": "https://openalex.org/A5081279690"
+  },
+  {
+   "name": "I-Ming Chen 교수팀",
+   "school": "NTU",
+   "inst": "NTU 기계항공공학부",
+   "country": "SG",
+   "pi": "I-Ming Chen",
+   "focus": "로봇 메커니즘·산업 로봇",
+   "arxiv": "au:\"I-Ming Chen\"",
+   "news": "I-Ming Chen NTU",
+   "h": 56,
+   "cites": 12054,
+   "oa_id": "https://openalex.org/A5046605612"
+  },
+  {
+   "name": "S-Lab (Ziwei Liu)",
+   "school": "NTU",
+   "inst": "NTU 컴퓨터공학부",
+   "country": "SG",
+   "pi": "Ziwei Liu",
+   "focus": "3D·비디오 생성·멀티모달",
+   "arxiv": "au:\"Ziwei Liu\" AND cat:cs.CV",
+   "news": "Ziwei Liu NTU",
+   "h": 125,
+   "cites": 105065,
+   "oa_id": "https://openalex.org/A5100406050"
+  },
+  {
+   "name": "MMLab@NTU",
+   "school": "NTU",
+   "inst": "NTU 컴퓨터공학부",
+   "country": "SG",
+   "pi": "Chen Change Loy",
+   "focus": "이미지·비디오 복원·생성",
+   "arxiv": "au:\"Chen Change Loy\"",
+   "news": "Chen Change Loy NTU",
+   "h": 144,
+   "cites": 127367,
+   "oa_id": "https://openalex.org/A5005626854"
+  },
+  {
+   "name": "MMLab@HKU",
+   "school": "HKU",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Ping Luo",
+   "focus": "구현 AI·멀티모달",
+   "arxiv": "au:\"Ping Luo\" AND (cat:cs.RO OR cat:cs.CV)",
+   "news": "Ping Luo HKU",
+   "h": 109,
+   "cites": 90470,
+   "oa_id": "A5100752686"
+  },
+  {
+   "name": "OpenDriveLab",
+   "school": "HKU",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Hongyang Li",
+   "focus": "자율주행·구현 AI (UniAD)",
+   "arxiv": "au:\"Hongyang Li\" AND (cat:cs.RO OR cat:cs.CV)",
+   "news": "Hongyang Li HKU",
+   "h": 26,
+   "cites": 11571,
+   "oa_id": "https://openalex.org/A5100450553"
+  },
+  {
+   "name": "Jia Pan 교수팀",
+   "school": "HKU",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Jia Pan",
+   "focus": "로봇 계획·조작",
+   "arxiv": "au:\"Jia Pan\" AND cat:cs.RO",
+   "news": "Jia Pan HKU",
+   "h": 56,
+   "cites": 13319,
+   "oa_id": "https://openalex.org/A5076812698"
+  },
+  {
+   "name": "CVMI Lab",
+   "school": "HKU",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Xiaojuan Qi",
+   "focus": "3D 비전·생성",
+   "arxiv": "au:\"Xiaojuan Qi\"",
+   "news": "Xiaojuan Qi HKU",
+   "h": 74,
+   "cites": 48736,
+   "oa_id": "A5102498323"
+  },
+  {
+   "name": "ArcLab",
+   "school": "HKU",
+   "inst": "홍콩대",
+   "country": "HK",
+   "pi": "Peng Lu",
+   "focus": "항공 로봇 제어",
+   "arxiv": "au:\"Peng Lu\" AND cat:cs.RO",
+   "news": "Peng Lu HKU",
+   "h": 34,
+   "cites": 4244,
+   "oa_id": "A5017071421"
+  },
+  {
+   "name": "Qifeng Chen 교수팀",
+   "school": "HKUST",
+   "inst": "홍콩과기대 (HKUST)",
+   "country": "HK",
+   "pi": "Qifeng Chen",
+   "focus": "비전·비디오 생성",
+   "arxiv": "au:\"Qifeng Chen\"",
+   "news": "Qifeng Chen HKUST",
+   "h": 79,
+   "cites": 25026,
+   "oa_id": "A5100719529"
+  },
+  {
+   "name": "MMLab@CUHK",
+   "school": "CUHK",
+   "inst": "홍콩중문대",
+   "country": "HK",
+   "pi": "Dahua Lin",
+   "focus": "비전·생성 모델",
+   "arxiv": "au:\"Dahua Lin\"",
+   "news": "Dahua Lin CUHK",
+   "h": 142,
+   "cites": 108317,
+   "oa_id": "https://openalex.org/A5010087030"
+  },
+  {
+   "name": "Yun-Hui Liu 교수팀",
+   "school": "CUHK",
+   "inst": "홍콩중문대",
+   "country": "HK",
+   "pi": "Yun-Hui Liu",
+   "focus": "로봇 비전 서보·의료 로봇",
+   "arxiv": "au:\"Yun-Hui Liu\"",
+   "news": "Yun-Hui Liu CUHK",
+   "h": 64,
+   "cites": 16829,
+   "oa_id": "A5100707660"
+  },
+  {
+   "name": "Qi Dou 교수팀",
+   "school": "CUHK",
+   "inst": "홍콩중문대",
+   "country": "HK",
+   "pi": "Qi Dou",
+   "focus": "수술 로봇 AI",
+   "arxiv": "au:\"Qi Dou\"",
+   "news": "Qi Dou CUHK",
+   "h": 85,
+   "cites": 41663,
+   "oa_id": "A5090516040"
+  },
+  {
+   "name": "Min Sun 교수팀",
+   "school": "NTHU",
+   "inst": "국립칭화대 (대만)",
+   "country": "TW",
+   "pi": "Min Sun",
+   "focus": "비전·구현 AI",
+   "arxiv": "au:\"Min Sun\" AND cat:cs.CV",
+   "news": "Min Sun NTHU",
+   "h": 50,
+   "cites": 12844,
+   "oa_id": "https://openalex.org/A5102008600"
+  },
+  {
+   "name": "Vision and Learning Lab",
+   "school": "NTU(TW)",
+   "inst": "국립대만대",
+   "country": "TW",
+   "pi": "Yu-Chiang Frank Wang",
+   "focus": "비전·멀티모달 (NVIDIA 연구 겸직)",
+   "arxiv": "au:\"Yu-Chiang Frank Wang\"",
+   "news": "Yu-Chiang Frank Wang NTU(TW)",
+   "h": 52,
+   "cites": 13440,
+   "oa_id": "https://openalex.org/A5090045508"
+  },
+  {
+   "name": "CMLab (Winston Hsu)",
+   "school": "NTU(TW)",
+   "inst": "국립대만대",
+   "country": "TW",
+   "pi": "Winston H. Hsu",
+   "focus": "비전·로봇 조작",
+   "arxiv": "au:\"Winston H. Hsu\"",
+   "news": "Winston H. Hsu NTU(TW)",
+   "h": 47,
+   "cites": 9227,
+   "oa_id": "https://openalex.org/A5043898632"
+  },
+  {
+   "name": "Shao-Hua Sun 교수팀",
+   "school": "NTU(TW)",
+   "inst": "국립대만대",
+   "country": "TW",
+   "pi": "Shao-Hua Sun",
+   "focus": "로봇 학습·프로그램 합성",
+   "arxiv": "au:\"Shao-Hua Sun\"",
+   "news": "Shao-Hua Sun NTU(TW)",
+   "h": 8,
+   "cites": 379,
+   "oa_id": "https://openalex.org/A5101181948"
+  },
+  {
+   "name": "Bio-Inspired Robotics Lab",
+   "school": "NTU(TW)",
+   "inst": "국립대만대 기계공학과",
+   "country": "TW",
+   "pi": "Pei-Chun Lin",
+   "focus": "생체모사 다리 로봇",
+   "arxiv": "au:\"Pei-Chun Lin\" AND cat:cs.RO",
+   "news": "Pei-Chun Lin NTU(TW)",
+   "h": 25,
+   "cites": 4105,
+   "oa_id": "https://openalex.org/A5062487478"
+  },
+  {
+   "name": "Li-Chen Fu 교수팀",
+   "school": "NTU(TW)",
+   "inst": "국립대만대",
+   "country": "TW",
+   "pi": "Li-Chen Fu",
+   "focus": "지능형 로봇·인간-로봇 상호작용",
+   "arxiv": "au:\"Li-Chen Fu\"",
+   "news": "Li-Chen Fu NTU(TW)",
+   "h": 54,
+   "cites": 13436,
+   "oa_id": "https://openalex.org/A5101925654"
+  },
+  {
+   "name": "Yi-Ting Chen 교수팀",
+   "school": "NYCU",
+   "inst": "국립양명교통대",
+   "country": "TW",
+   "pi": "Yi-Ting Chen",
+   "focus": "자율주행·로봇 인식",
+   "arxiv": "au:\"Yi-Ting Chen\" AND cat:cs.RO",
+   "news": "Yi-Ting Chen NYCU"
+  },
+  {
+   "name": "ARG Lab",
+   "school": "NYCU",
+   "inst": "국립양명교통대",
+   "country": "TW",
+   "pi": "Hsueh-Cheng Wang",
+   "focus": "해양·이동 로봇 (Duckietown)",
+   "arxiv": "au:\"Hsueh-Cheng Wang\"",
+   "news": "Hsueh-Cheng Wang NYCU",
+   "h": 24,
+   "cites": 1940,
+   "oa_id": "https://openalex.org/A5068913253"
   }
  ],
  "ecosystem": [

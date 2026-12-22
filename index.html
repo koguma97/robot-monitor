@@ -108,6 +108,9 @@ footer table{border-collapse:collapse;margin-top:8px}footer td{padding:2px 12px 
 .hide{display:none!important}
 .labhd{display:flex;align-items:center;flex-wrap:wrap;row-gap:6px}
 .labhd h3{min-width:0}
+.lrk{font:700 13px "Roboto Mono",monospace;color:var(--acc);margin-right:7px;min-width:18px}
+.lab .stat{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:-4px 0 8px}
+.lab .stat b{color:var(--ink);font-weight:700}
 .flag,.act{white-space:nowrap;flex:none}
 .more.sm{width:auto;margin:6px 3px 0;padding:5px 12px;font-size:12.5px}
 .rh{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:18px;font-weight:900}
@@ -177,10 +180,10 @@ const KIND = {paper:'논문',news:'뉴스',community:'커뮤니티',blog:'블로
 const byId = Object.fromEntries(D.items.map(i=>[i.id,i]));
 const kwCat = Object.fromEntries(D.ranking.map(r=>[r.kw,r.cat]));
 const S = {tab:'home', cat:'all', kw:null, q:'', showAll:false, news:'all', comm:'community', labs:'all',
-  paper:'hot', journal:'all', labsOpen:{}, ecoOpen:{}, ecoAll:false, wc:null};
-const REGIONS = [['kr','한국'],['us','미국'],['cn','중국'],['uk','영국'],['eu','유럽'],['etc','아시아·기타']];
-const CNAME = {KR:'한국',US:'미국',CN:'중국',HK:'홍콩',UK:'영국',CH:'스위스',DE:'독일',FR:'프랑스',SE:'스웨덴',IT:'이탈리아',NL:'네덜란드',ES:'스페인',JP:'일본',SG:'싱가포르',CA:'캐나다'};
-const regionOf = c => c==='KR'?'kr':c==='US'?'us':(c==='CN'||c==='HK')?'cn':c==='UK'?'uk':['CH','DE','FR','IT','NL','SE','ES','AT','DK'].includes(c)?'eu':'etc';
+  paper:'hot', journal:'all', labsOpen:{}, ecoOpen:{}, ecoAll:false, wc:null, labSort:'rep', labSchool:'all'};
+const REGIONS = [['kr','한국'],['us','미국'],['cn','중국'],['hk','홍콩'],['sg','싱가포르'],['tw','대만'],['uk','영국'],['eu','유럽'],['etc','아시아·기타']];
+const CNAME = {KR:'한국',US:'미국',CN:'중국',HK:'홍콩',TW:'대만',UK:'영국',CH:'스위스',DE:'독일',FR:'프랑스',SE:'스웨덴',IT:'이탈리아',NL:'네덜란드',ES:'스페인',JP:'일본',SG:'싱가포르',CA:'캐나다'};
+const regionOf = c => c==='KR'?'kr':c==='US'?'us':c==='CN'?'cn':c==='HK'?'hk':c==='SG'?'sg':c==='TW'?'tw':c==='UK'?'uk':['CH','DE','FR','IT','NL','SE','ES','AT','DK'].includes(c)?'eu':'etc';
 const PTYPE = {'conference-paper':'학회 논문','article':'저널 논문','preprint':'프리프린트','review':'리뷰 논문'};
 const TABS = [['home','홈'],['papers','논문'],['news','뉴스'],['comm','커뮤니티·블로그'],['labs','연구실'],['eco','생태계 지도']];
 
@@ -344,35 +347,46 @@ function renderComm(){
   layoutCloud(document.getElementById('cloud'), words);
   const c=document.getElementById('wcclr'); if(c) c.onclick=e=>{e.preventDefault();S.wc=null;render();};
 }
-function labCard(l){
+function labCard(l, rank){
   const n = l.recent30, act = n>=5?'background:var(--acc-soft);color:var(--acc)':n>=1?'background:var(--soft)':'background:var(--soft);color:var(--sub)';
   const badge = l.error ? '논문 확인 실패' : n>=30 ? '최근 한 달 논문 30편 이상' : `최근 한 달 논문 ${n}편`;
   return `<div class="card lab">
-    <div class="labhd"><span class="flag">${CNAME[l.country]||l.country}</span><h3>${esc(l.name)}</h3><span class="act" style="${act}">${badge}</span></div>
+    <div class="labhd">${rank?`<span class="lrk">${rank}</span>`:''}<span class="flag">${CNAME[l.country]||l.country}</span><h3>${esc(l.name)}</h3><span class="act" style="${act}">${badge}</span></div>
     <div class="who">${esc(l.inst)} · ${esc(l.pi)}${l.recent90!=null&&!l.error?` · 최근 3개월 ${l.recent90>=30?'30편 이상':l.recent90+'편'}`:''}</div>
+    ${l.h!=null?`<div class="stat"><span>교수 h-index <b>${l.h}</b></span><span>총 피인용 <b>${l.cites.toLocaleString()}</b>회</span></div>`:`<div class="stat"><span>교수 지표: 동명이인이 많아 자동 확인 불가</span></div>`}
     <div class="focus">${esc(l.focus)}</div>
     <ul>${l.papers.slice(0,4).map(p=>`<li><span class="d">${(p.published||'').slice(0,10)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></li>`).join('')||'<li class="empty">최근 논문 없음</li>'}
     ${(l.news||[]).slice(0,2).map(x=>`<li><span class="d">뉴스</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ul></div>`;
 }
 function renderLabs(){
   let labs = D.labs.slice();
-  if(S.q) labs = labs.filter(l=>(l.name+l.inst+l.pi+l.focus+l.papers.map(p=>p.title).join(' ')).toLowerCase().includes(S.q));
-  labs.sort((a,b)=>b.recent30-a.recent30);
+  if(S.q) labs = labs.filter(l=>(l.name+l.inst+l.pi+l.focus+(l.school||'')+l.papers.map(p=>p.title).join(' ')).toLowerCase().includes(S.q));
+  const rep = (a,b)=>((b.h??-1)-(a.h??-1))||((b.cites||0)-(a.cites||0))||(b.recent30-a.recent30);
+  const act = (a,b)=>(b.recent30-a.recent30)||((b.recent90||0)-(a.recent90||0))||rep(a,b);
+  labs.sort(S.labSort==='rep'?rep:act);
   const by = r => labs.filter(l=>regionOf(l.country)===r);
-  const seg = `<div class="seg"><button data-labs="all" class="${S.labs==='all'?'on':''}">전체<span class="n">${labs.length}</span></button>${REGIONS.map(([k,l])=>`<button data-labs="${k}" class="${S.labs===k?'on':''}">${l}<span class="n">${by(k).length}</span></button>`).join('')}</div>`;
+  const seg = `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start">
+    <div class="seg"><button data-labs="all" class="${S.labs==='all'?'on':''}">전체<span class="n">${labs.length}</span></button>${REGIONS.map(([k,l])=>`<button data-labs="${k}" class="${S.labs===k?'on':''}">${l}<span class="n">${by(k).length}</span></button>`).join('')}</div>
+    <div class="seg"><button data-labsort="rep" class="${S.labSort==='rep'?'on':''}">평판순</button><button data-labsort="act" class="${S.labSort==='act'?'on':''}">최근 활동순</button></div></div>`;
   const regs = S.labs==='all' ? REGIONS : REGIONS.filter(([k])=>k===S.labs);
   const LIMIT = 6;
   const html = regs.map(([k,name])=>{
-    const L = by(k); if(!L.length) return '';
+    let L = by(k); if(!L.length) return '';
+    let chips = '';
+    const schools = [...new Set(L.map(l=>l.school).filter(Boolean))];
+    if(S.labs!=='all' && schools.length>1){
+      chips = `<div class="chips" style="padding-top:0"><button class="chip ${S.labSchool==='all'?'on':''}" data-labschool="all">전체 <span class="cnt">${L.length}</span></button>${schools.map(sc=>`<button class="chip ${S.labSchool===sc?'on':''}" data-labschool="${esc(sc)}">${esc(sc)} <span class="cnt">${L.filter(l=>l.school===sc).length}</span></button>`).join('')}</div>`;
+      if(S.labSchool!=='all') L = L.filter(l=>l.school===S.labSchool);
+    }
     const open = S.labs!=='all' || S.labsOpen[k] || S.q;
     const shown = open ? L : L.slice(0,LIMIT);
     const sum = L.reduce((s,l)=>s+Math.min(l.recent30,30),0);
-    return `<h3 class="rh">${name}<span>${L.length}곳 · 최근 한 달 논문 합계 ${sum}편 · 활동 많은 순</span></h3>
-      <div class="labs">${shown.map(labCard).join('')}</div>
+    return `<h3 class="rh">${name}<span>${L.length}곳 · 최근 한 달 논문 합계 ${sum}편 · ${S.labSort==='rep'?'평판순':'최근 활동순'}</span></h3>${chips}
+      <div class="labs">${shown.map((l,i)=>labCard(l,i+1)).join('')}</div>
       ${L.length>LIMIT && S.labs==='all' && !S.q ? `<button class="more" data-labsmore="${k}">${S.labsOpen[k]?'접기':`${name} 연구실 ${L.length-LIMIT}곳 더보기`}</button>`:''}`;
   }).join('');
   document.getElementById('v-labs').innerHTML = seg + (html || '<div class="empty">검색 결과가 없어요</div>') +
-    '<p class="desc" style="margin-top:14px">논문 수는 arXiv에 올라온 해당 교수 공저 논문 기준이에요(학회·저널에만 낸 논문은 빠질 수 있어요). 연구실 목록은 config.json의 labs에서 더하고 뺄 수 있어요.</p>';
+    `<p class="desc" style="margin-top:14px"><b>평판순</b>은 연구실을 이끄는 교수의 h-index(논문 영향력 지표)와 총 피인용 수 순서예요(OpenAlex, 2026-12-22 기준). 연구실 전체 성과가 아니라 교수 개인 경력 기준이라 신임 교수는 낮게 나오고, 비전 분야가 로봇 분야보다 인용이 많은 편이에요. <b>최근 활동순</b>은 arXiv에 최근 한 달 올라온 공저 논문 수 순서예요. 연구실 목록은 config.json의 labs에서 더하고 뺄 수 있어요.</p>`;
 }
 const GORD = {'우선':0,'보통':1,'미조사':2,'거르기':3};
 function renderEco(){
@@ -411,7 +425,7 @@ function render(){
   const clr=document.getElementById('clr'); if(clr) clr.onclick=e=>{e.preventDefault();S.kw=null;render();};
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab],[data-cat],[data-kw],[data-news],[data-comm],[data-labs],[data-paper],[data-journal],[data-labsmore],[data-ecomore],[data-wc],#more,#ecoall');
+  const t=e.target.closest('[data-tab],[data-cat],[data-kw],[data-news],[data-comm],[data-labs],[data-paper],[data-journal],[data-labsmore],[data-ecomore],[data-wc],[data-labsort],[data-labschool],#more,#ecoall');
   if(!t) return;
   if(t.dataset.tab){S.tab=t.dataset.tab;window.scrollTo({top:0});}
   else if(t.dataset.cat){S.cat=t.dataset.cat;S.kw=null;}
@@ -424,7 +438,9 @@ document.addEventListener('click',e=>{
   else if(t.dataset.ecomore){S.ecoOpen[t.dataset.ecomore]=!S.ecoOpen[t.dataset.ecomore];}
   else if(t.dataset.wc){S.wc = S.wc===t.dataset.wc ? null : t.dataset.wc;}
   else if(t.id==='ecoall'){S.ecoAll=!S.ecoAll;}
-  else if(t.dataset.labs){S.labs=t.dataset.labs;}
+  else if(t.dataset.labs){S.labs=t.dataset.labs;S.labSchool='all';}
+  else if(t.dataset.labsort){S.labSort=t.dataset.labsort;}
+  else if(t.dataset.labschool){S.labSchool=t.dataset.labschool;}
   else if(t.id==='more'){S.showAll=!S.showAll;}
   render();
 });

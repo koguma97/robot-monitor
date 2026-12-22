@@ -406,7 +406,7 @@ def count_recent(lab):
 
 
 def collect_labs_cached():
-    key = hashlib.sha1(json.dumps([{k: v for k, v in l.items() if k != "news_keys"} for l in CFG["labs"]],
+    key = hashlib.sha1(json.dumps([{k: v for k, v in l.items() if k in ("name", "pi", "arxiv", "news")} for l in CFG["labs"]],
                                   sort_keys=True).encode()).hexdigest()[:10]
     if LAB_CACHE.exists():
         c = json.loads(LAB_CACHE.read_text())
@@ -485,6 +485,11 @@ def main():
     # 연구실 뉴스: 교수 이름·연구실 이름이 제목에 있는 기사만 (동명이인·엉뚱한 기사 제거)
     cfg_by = {(l["name"], l["pi"]): l for l in CFG["labs"]}
     for lab in labs:
+        cfg = cfg_by.get((lab["name"], lab["pi"])) or {}
+        # 표시용 정보(학교·국가·소개·교수 피인용 지표)는 캐시가 아니라 항상 최신 config에서
+        for k in ("school", "inst", "country", "focus", "h", "cites", "oa_id"):
+            if k in cfg:
+                lab[k] = cfg[k]
         pi = lab["pi"].split("(")[0].split("·")[0].strip()
         keys = [pi] if re.search(r"[가-힣]", pi) else [pi.split()[-1]]
         keys += [lab["name"]] if len(lab["name"]) > 4 and "교수팀" not in lab["name"] else []
