@@ -169,7 +169,7 @@ footer table{border-collapse:collapse;margin-top:8px}footer td{padding:2px 12px 
 </main>
 <footer class="wrap" id="foot"></footer>
 
-<script src="data/data.js"></script>
+<script>/* 매시간 갱신되는 데이터가 브라우저 캐시에 묶이지 않게 */document.write('<script src="data/data.js?v='+Math.floor(Date.now()/300000)+'"><\/script>');</script>
 <script>
 const D = window.RADAR || {items:[],ranking:[],labs:[],ecosystem:[],categories:{},status:{}};
 const CAT_COLOR = {robot:'var(--robot)',vision:'var(--vision)',rfm:'var(--rfm)',physical:'var(--physical)',llm:'var(--llm)'};
